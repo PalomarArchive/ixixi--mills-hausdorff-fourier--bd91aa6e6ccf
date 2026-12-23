@@ -30,3 +30,29 @@ import MillsMeasure.Rigidity
 #check MillsMeasure.product_of_selberg
 #print axioms MillsMeasure.product_of_selberg
 #print MillsMeasure.Prune.RelativeEstimate
+#check MillsMeasure.Prune.zero_local
+#print axioms MillsMeasure.Prune.zero_local
+#check MillsMeasure.Prune.frequency_sharp
+#print axioms MillsMeasure.Prune.frequency_sharp
+#check MillsMeasure.Prune.low_weight
+#print axioms MillsMeasure.Prune.low_weight
+#check MillsMeasure.Prune.coeff_bound
+#print axioms MillsMeasure.Prune.coeff_bound
+#check MillsMeasure.Prune.trivial_bound
+#print axioms MillsMeasure.Prune.trivial_bound
+#check MillsMeasure.Prune.low_large
+#print axioms MillsMeasure.Prune.low_large
+#check MillsMeasure.Prune.poor_kernel
+#print axioms MillsMeasure.Prune.poor_kernel
+#check MillsMeasure.Prune.log_windows
+#print axioms MillsMeasure.Prune.log_windows
+#check MillsMeasure.Prune.spectral_poor_count
+#print axioms MillsMeasure.Prune.spectral_poor_count
+#check MillsMeasure.Prune.spectral_tree
+#print axioms MillsMeasure.Prune.spectral_tree
+#check MillsMeasure.primeTree_gt_one
+#print axioms MillsMeasure.primeTree_gt_one
+#check MillsMeasure.product_gt_one
+#print axioms MillsMeasure.product_gt_one
+#check MillsMeasure.integer_parents
+#print axioms MillsMeasure.integer_parents

@@ -63,13 +63,14 @@ Both the gauge and Fourier proofs in Lean use this bound. The paper also gives a
 
 ## Companion to the analytic rigidity paper
 
-The [revised classification](https://github.com/ixixi/mills-analytic-rigidity/blob/main/paper/revised.pdf) uses the same arithmetic dependencies as this project. The following modules are independent of the Fourier and gauge theorems.
+The [revised classification](https://github.com/ixixi/mills-analytic-rigidity/blob/main/paper/revised.pdf) now has a direct proof for **all real input and output bases above one**. In [Rigidity](MillsMeasure/Rigidity.lean), `MillsMeasure.product_gt_one` takes only the base inequalities and real analyticity. Its arithmetic input `primeTree_gt_one` uses the pinned proof of the Riemann hypothesis. The classification is independent of the Fourier and gauge theorems.
 
-* [PrimeBranching](MillsMeasure/PrimeBranching.lean) and [Rigidity](MillsMeasure/Rigidity.lean) prove `MillsMeasure.product_gt_two` for all real input bases strictly above two and every output base above one, with no further assumptions.
-* [Prune](MillsMeasure/Prune.lean) proves the weighted pruning theorem for every base $c>1$. For any $0<s<1$, it suffices that the sum of $p^{-s}$ over poor parents be finite. In particular, any fixed power saving on the dyadic count suffices.
-* [Variance](MillsMeasure/Variance.lean) and [PoorCount](MillsMeasure/PoorCount.lean) bound the number of poor parents in $[Y,2Y)$ by $O_c(Y^{2-c}(\log Y)^2)$ for $1<c\le 2$ from a relative mean square. For the full range $c_i>1$, `MillsMeasure.product_of_selberg` takes exactly the implication in [Cully-Hugill and Dudek, Theorem 1](https://arxiv.org/pdf/2206.00433v2). The proof supplies its premise via `riemannHypothesis`. The cited mean-value theorem itself is external to the development.
+* [Prune](MillsMeasure/Prune.lean) proves the weighted pruning theorem. For $0<\sigma<1$ a finite sum of $p^{-\sigma}$ over poor prime parents suffices. In particular, any fixed power saving on their dyadic count suffices.
+* [FrequencyMean](MillsMeasure/FrequencyMean.lean) proves a mean-square bound on any interval of length three from the local and total coefficient masses. [ZeroLocal](MillsMeasure/ZeroLocal.lean) bounds zero multiplicities in a unit neighbourhood by a logarithm. [ZeroWeight](MillsMeasure/ZeroWeight.lean) sums the coefficients of the smoothed explicit formula.
+* [SpectralParents](MillsMeasure/SpectralParents.lean) uses these estimates with [DetectorSpectrum](MillsMeasure/DetectorSpectrum.lean), [TrivialBound](MillsMeasure/TrivialBound.lean), [LocalKernel](MillsMeasure/LocalKernel.lean) and [LogWindows](MillsMeasure/LogWindows.lean). For $1<c\le 2$, `MillsMeasure.integer_parents` bounds the number of **integer** parents with $480\log p\,|Q(p)|<p^{c-1}$ in $[Y,2Y)$ by $D Y^{2-c}(\log Y)^2$. The constant $D$ is absolute. The starting scale may depend on $c$. Above two, [PrimeBranching](MillsMeasure/PrimeBranching.lean) supplies the required branching directly.
+* [Variance](MillsMeasure/Variance.lean) and [PoorCount](MillsMeasure/PoorCount.lean) give an alternative proof from a relative mean square, with $512$ in place of $480$. Only the alternative `product_of_selberg` takes the implication in [Cully-Hugill and Dudek, Theorem 1](https://arxiv.org/pdf/2206.00433v2) as an external input.
 
-The following checks inspect 15 declarations, including the types of the external input and the resulting classification.
+The following checks cover 28 declarations, including the all-base classification and the separate mean-square reduction.
 
 ```bash
 lake build MillsMeasure.Rigidity MillsMeasure.PoorCount

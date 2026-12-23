@@ -1,5 +1,6 @@
 import MillsMeasure.MainResults
 import MillsMeasure.Variance
+import MillsMeasure.SpectralParents
 import MillsRigidity.Extension
 
 /-! An application of the endpoint estimate to the analytic rigidity
@@ -8,8 +9,34 @@ noncomputable section
 open MillsRigidity Set
 namespace MillsMeasure
 
+/-- The exceptional count is uniform in the base up to the starting scale. -/
+theorem integer_parents :
+    ∃ D : ℝ, 0 < D ∧ ∀ {c : ℝ}, 1 < c → c ≤ 2 →
+      ∀ᶠ Y : ℝ in Filter.atTop, ∀ S : Finset ℕ,
+        (∀ p ∈ S, ¬ Good c 60 p ∧ Y ≤ p ∧ (p:ℝ) < 2*Y) →
+        (S.card:ℝ) ≤ D*Y^(2-c)*(Real.log Y)^2 :=
+  Prune.spectral_poor_count riemannHypothesis
+
 theorem primeTree_gt_two {c : ℝ} (hc : 2 < c) : Nonempty (PrimeTree c) :=
   tree_gt_two schoenfeld shortCount hc
+
+/-- A prime tree for every real base above one. -/
+theorem primeTree_gt_one {c : ℝ} (hc : 1 < c) : Nonempty (PrimeTree c) := by
+  rcases lt_or_ge 2 c with h|h
+  · exact primeTree_gt_two h
+  exact Prune.spectral_tree riemannHypothesis hc h
+
+/-- The full classification with no external short-interval hypothesis. -/
+theorem product_gt_one {ι : Type*} [Fintype ι]
+    {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
+    (hc : ∀ i, 1 < c i)
+    (hd : 1 < d) (hF : AnalyticOnNhd ℝ F (Box 1)) :
+    MapsTo F (Grid (fun i => MillsRigidity.W (c i))) (MillsRigidity.W d) ↔
+      (∃ b ∈ MillsRigidity.W d, ∀ x ∈ Box 1, F x = b) ∨
+      ∃ (i : ι) (s k : ℤ), 1 ≤ s ∧ 1 ≤ s+k ∧ d = c i ^ s ∧
+        ∀ x ∈ Box 1, F x = (x i) ^ (c i ^ k) :=
+  productClassification hc hd
+    (fun i => Classical.choice (primeTree_gt_one (hc i))) hF
 
 theorem product_gt_two {ι : Type*} [Fintype ι]
     {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
@@ -38,7 +65,7 @@ theorem product_of_shortVariance {ι : Type*} [Fintype ι]
       (Prune.fewPoor_of_variance (hc i) h (hv i h))
   exact productClassification hc hd (fun i => Classical.choice (trees i)) hF
 
-/-- The only external input is Theorem 1 of Cully-Hugill and Dudek.
+/-- Alternative reduction to Theorem 1 of Cully-Hugill and Dudek.
 The Riemann hypothesis in that theorem is supplied by the upstream proof. -/
 theorem product_of_selberg {ι : Type*} [Fintype ι]
     {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
