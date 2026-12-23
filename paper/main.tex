@@ -33,7 +33,7 @@ Let $K$ consist of the reciprocals of numbers $A>1$ for which $\fl{A^{3^j}}$ is 
  h(r)=r\sqrt L\exp\!\left(\frac{(\log L)^2}{2\log 3}\right),
  \quad L=\log(1/r),\quad 0<r\le e^{-1}.
 \]
-The total gauge cost of the level intervals converges to $\HH(S)$ with constant one. The Fourier transform of $\HH\restr S$ decays at every order below $1/37$, giving Fourier dimension at least $2/37$. For this decay we use a square-root error estimate for the Chebyshev function and a weighted exponential sum bound uniform in the level. Combining the decay with a mean square estimate on a compact section, we show that $S+S+S$ contains a nonempty open interval. We formalize the main theorems, the exponential sum bound and the corollary in Lean~4.
+The total gauge cost of the level intervals converges to $\HH(S)$ with constant one. The Fourier transform of $\HH\restr S$ decays at every order below $1/37$, giving Fourier dimension at least $2/37$. For this decay we use a square-root error estimate for the Chebyshev function and a weighted exponential sum bound uniform in the level. Combining the decay with a mean square estimate on a compact section, we show that the sum of $n$ copies of $S$ contains a nonempty open interval for every integer $n\ge3$. We formalize the main theorems, the exponential sum bound and the corollary in Lean~4.
 \end{abstract}
 
 \section{Results and arithmetic inputs}
@@ -462,7 +462,7 @@ The independent estimate \code{proposition\_4\_1} counts changes of sampled weig
 
 For Corollary~\ref{sums}, \code{fourier\_average} bounds the integral of the squared modulus over $[-2^k,2^k]$. The lemma \code{section\_cube} takes $\epsilon=1/80$ and $\alpha=1/40$. The statement \code{corollary\_1\_3} uses probability measures with topological support in $S$ to define Fourier dimension. For each $n\ge3$ it gives an open interval and represents each point in it by a sum indexed by \code{Fin n} with all summands in $S$.
 
-We built the root module and checked the types and axiom dependencies of all 459 public theorems in the project. The only axioms reported were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+For the results of this paper we built the root module and checked the types and axiom dependencies of 459 public theorems. The only axioms reported were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 
 \paragraph{Acknowledgments and AI assistance.}
 We thank the authors of the Lean libraries cited above. Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed the manuscript from those notes, checked references and estimates, and wrote and tested the Lean proofs in the accompanying repository. During revision, Codex proposed and proved the three-summand conclusion of Corollary~\ref{sums}.
