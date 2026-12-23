@@ -22,7 +22,9 @@ The main statements are in [Statements.lean](MillsMeasure/Statements.lean) and [
 | `corollary_1_3` | The Fourier dimension of $S$ is at least $2/37$. For every integer $n\ge38$, an open interval consists of sums of $n$ points of $S$, with the summands given by a function on `Fin n`. |
 | `proposition_4_1` | Uniform von Mangoldt sum bound on subintervals of $[P,2P)$ with $O(P^{1/3})$ changes of the sampled weight, shift $0\le v\le1$, $9\le m\le C\log P$, and $P^{1/2-1/36}\le \lvert\xi\rvert P^{-1/m}/m\le P^{1+1/36}$. |
 
-[MainResults.lean](MillsMeasure/MainResults.lean) also proves `exact_gauge` and `exact_prefix`, identifying the tree measures with the restricted Hausdorff measures. The arguments start from [descendant masses](MillsMeasure/PathMass.lean), construct [finite Borel measures](MillsMeasure/TreeMeasure.lean), and prove the [sharp interval bound](MillsMeasure/Sharp.lean) and the [summable estimate over first primes](MillsMeasure/Majorant.lean). [Weak convergence](MillsMeasure/Weak.lean) connects the densities to the same measures used in the [Fourier argument](MillsMeasure/Fourier.lean). [Fourier inversion](MillsMeasure/Inversion.lean) is applied on a compact section since $0$ belongs to the closure of $K$ but lies outside $K$.
+[MainResults.lean](MillsMeasure/MainResults.lean) also proves `exact_gauge` and `exact_prefix`, identifying the tree measures with the restricted Hausdorff measures. For each nonempty section, `original_section` also gives positive finite gauge measure before inversion. [Original.lean](MillsMeasure/Original.lean) bounds this mass between the reciprocal mass and $(p+1)^2$ times that mass, where $p$ is the last fixed prime.
+
+The arguments start from [descendant masses](MillsMeasure/PathMass.lean), construct [finite Borel measures](MillsMeasure/TreeMeasure.lean), and prove the [sharp interval bound](MillsMeasure/Sharp.lean) and the [summable estimate over first primes](MillsMeasure/Majorant.lean). [Weak convergence](MillsMeasure/Weak.lean) connects the densities to the same measures used in the [Fourier argument](MillsMeasure/Fourier.lean). [Fourier inversion](MillsMeasure/Inversion.lean) is applied on a compact section since $0$ belongs to the closure of $K$ but lies outside $K$.
 
 ## Arithmetic dependencies
 
@@ -51,6 +53,6 @@ lake build
 lake env lean checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 457 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `lake env leanchecker MillsMeasure`.
+[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 461 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `LEAN_NUM_THREADS=1 lake env leanchecker -v MillsMeasure`.
 
 Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed and tested the Lean proofs in this repository. The build and axiom checks do not constitute independent peer review.

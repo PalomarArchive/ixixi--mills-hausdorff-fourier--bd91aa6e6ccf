@@ -600,6 +600,14 @@ import MillsMeasure
 #check MillsMeasure.moderate
 #print axioms MillsMeasure.moderate
 
+-- Original
+#check MillsMeasure.image_gauge_le
+#print axioms MillsMeasure.image_gauge_le
+#check MillsMeasure.prefix_image
+#print axioms MillsMeasure.prefix_image
+#check MillsMeasure.compare_original
+#print axioms MillsMeasure.compare_original
+
 -- Oscillation
 #check MillsMeasure.norm_wave
 #print axioms MillsMeasure.norm_wave
@@ -893,6 +901,8 @@ import MillsMeasure
 #print axioms MillsMeasure.paper_levelCost
 #check MillsMeasure.theorem_1_1
 #print axioms MillsMeasure.theorem_1_1
+#check MillsMeasure.original_section
+#print axioms MillsMeasure.original_section
 #check MillsMeasure.theorem_1_2
 #print axioms MillsMeasure.theorem_1_2
 #check MillsMeasure.sum_representation

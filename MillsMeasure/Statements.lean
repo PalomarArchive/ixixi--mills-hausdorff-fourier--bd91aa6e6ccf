@@ -1,4 +1,5 @@
 import MillsMeasure.MainResults
+import MillsMeasure.Original
 
 /-! Paper statements with the constant extension of the gauge, the explicit
 Fourier integral and sums indexed by Fin n. -/
@@ -43,6 +44,14 @@ theorem theorem_1_1 {S : Set ℝ} (h : Admissible S) :
     rcases h with rfl | ⟨j,p,hp,rfl⟩
     · exact exact_gauge.2.2
     · exact (exact_prefix hp).2.2.2
+
+/-- The consequence at the end of Section 3, in the original variable. -/
+theorem original_section {j p : ℕ} (hp : p ∈ labels K j) :
+    0 < paperMeasure (originalPrefix j p) ∧ paperMeasure (originalPrefix j p) < ∞ := by
+  rw [paperMeasure_eq]
+  obtain ⟨hl,hu⟩ := compare_original j hp.1
+  obtain ⟨hpos,hfin⟩ := (exact_prefix hp).1
+  exact ⟨hpos.trans_le hl,hu.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hfin)⟩
 
 /-- Theorem 1.2 with the analytic normalization and all real frequencies. -/
 theorem theorem_1_2 {S : Set ℝ} (h : Admissible S) {α : ℝ} (ha : 0 < α) (hb : α < 1/37) :
