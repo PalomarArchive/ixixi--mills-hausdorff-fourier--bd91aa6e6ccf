@@ -735,6 +735,8 @@ import MillsMeasure
 #print axioms MillsMeasure.cropped_sum
 #check MillsMeasure.proposition_4_1
 #print axioms MillsMeasure.proposition_4_1
+#check MillsMeasure.few_changes
+#print axioms MillsMeasure.few_changes
 
 -- Rates
 #check MillsMeasure.slack_bounds

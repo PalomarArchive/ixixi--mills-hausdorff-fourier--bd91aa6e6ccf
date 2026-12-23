@@ -22,7 +22,15 @@ The main statements are in [Statements.lean](MillsMeasure/Statements.lean) and [
 | `theorem_1_1` | $0<\mathcal H^h(S)<\infty$. The costs of all level cylinders meeting $S$ sum to this mass in the limit. The finite-stage measures converge weakly to the restriction of $\mathcal H^h$ to $S$. |
 | `theorem_1_2` | For every $0<\alpha<1/37$, the Fourier integral of that restriction, with kernel $\exp(-2\pi i x\xi)$, is bounded in modulus by $C_{S,\alpha}(1+\lvert\xi\rvert)^{-\alpha}$ for every real frequency. |
 | `corollary_1_3` | The Fourier dimension of $S$ is at least $2/37$. For every integer $n\ge3$, an open interval consists of sums of $n$ points of $S$, with the summands given by a function on `Fin n`. |
-| `proposition_4_1` | Uniform von Mangoldt sum bound on subintervals of $[P,2P)$ with $O(P^{1/3})$ changes of the sampled weight, shift $0\le v\le1$, $9\le m\le C\log P$, and $P^{1/2-1/36}\le \lvert\xi\rvert P^{-1/m}/m\le P^{1+1/36}$. |
+| `proposition_4_1` | For $1\le m\le C\log(2P)$ and $0\le v\le1$, the von Mangoldt sum with phase $\xi(n+v)^{-1/m}$ has modulus at most $LP^{1-1/36+\epsilon}$ on every subinterval of $[P,2P)$, provided $P^{1/2-1/36}\le\lvert\xi\rvert P^{-1/m}/m\le P^{1+1/36}$ and the variation bound below holds. |
+
+The complex weights satisfy $\lvert w(n)\rvert\le1$ and
+
+$$
+1+\sum_{P\le n<2P-1}\lvert w(n+1)-w(n)\rvert\le LP^{1/3},\qquad L\ge1.
+$$
+
+The threshold for $P$ depends only on $C$ and $\epsilon$. The proof of [Proposition 4.1](MillsMeasure/Proposition.lean) absorbs the two end jumps created by truncation and handles both signs of $\xi$. The weights may change at every integer. When at most $CP^{1/3}$ pairs differ, `few_changes` gives the bound with $L=1+2C$.
 
 [MainResults.lean](MillsMeasure/MainResults.lean) also proves `exact_gauge` and `exact_prefix`, identifying the tree measures with the restricted Hausdorff measures. For each nonempty section, `original_section` also gives positive finite gauge measure before inversion. [Original.lean](MillsMeasure/Original.lean) bounds this mass between the reciprocal mass and $(p+1)^2$ times that mass, where $p$ is the last fixed prime.
 
@@ -80,6 +88,6 @@ lake build
 lake env lean checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 459 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `LEAN_NUM_THREADS=1 lake env leanchecker -v MillsMeasure`.
+[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 460 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `LEAN_NUM_THREADS=1 lake env leanchecker -v MillsMeasure`.
 
 Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed and tested the Lean proofs in this repository. The build and axiom checks do not constitute independent peer review.
