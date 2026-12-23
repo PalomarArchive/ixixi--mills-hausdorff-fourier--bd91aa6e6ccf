@@ -33,7 +33,7 @@ Let $K$ consist of the reciprocals of numbers $A>1$ for which $\fl{A^{3^j}}$ is 
  h(r)=r\sqrt L\exp\!\left(\frac{(\log L)^2}{2\log 3}\right),
  \quad L=\log(1/r),\quad 0<r\le e^{-1}.
 \]
-The sums of the gauge costs of the level intervals converge to $\HH(S)$ with constant one. The Fourier transform of $\HH\restr S$ decays at every order below $1/37$, giving Fourier dimension at least $2/37$. The proof combines a square-root error estimate for the Chebyshev function with a weighted exponential sum bound uniform in the level. Combining the decay with a mean square estimate, we show that $S+S+S$ contains a nonempty open interval. We formalize all these results in Lean~4.
+The total gauge cost of the level intervals converges to $\HH(S)$ with constant one. The Fourier transform of $\HH\restr S$ decays at every order below $1/37$, giving Fourier dimension at least $2/37$. For this decay we use a square-root error estimate for the Chebyshev function and a weighted exponential sum bound uniform in the level. Combining the decay with a mean square estimate on a compact section, we show that $S+S+S$ contains a nonempty open interval. We formalize the main theorems, the exponential sum bound and the corollary in Lean~4.
 \end{abstract}
 
 \section{Results and arithmetic inputs}
@@ -58,20 +58,20 @@ For $m=3^j$ define
 \[
  I_j(p)=((p+1)^{-1/m},p^{-1/m}],\qquad \ell_j(p)=|I_j(p)|.
 \]
-For $S=K$ or a section let $\mathcal P_j(S)=\{p\in\PP:I_j(p)\cap S\ne\varnothing\}$. We use $j\ge k$ for a section at level $k$.
+Thus the section with $k$th prime $p$ is $S=K\cap I_k(p)$. For $S=K$ or a section let $\mathcal P_j(S)=\{p\in\PP:I_j(p)\cap S\ne\varnothing\}$. We use $j\ge k$ for a section at level $k$.
 \begin{theorem}\label{exact}
 For $S=K$ and for every nonempty section $S$,
 \begin{equation}\label{mass}
  0<\HH(S)=\lim_{j\to\infty}\sum_{p\in\mathcal P_j(S)} h(\ell_j(p))<\infty .
 \end{equation}
-Let $E_j(S)$ be the union of the cylinders in this sum. The finite measures
+Let $E_j(S)$ be the union of the intervals $I_j(p)$ in this sum. The finite measures
 \begin{equation}\label{approx}
  d\nu_{j,S}(x)=\mathbf1_{E_j(S)}(x) R(3^j\log(1/x))\,dx
 \end{equation}
 converge weakly to $\nu_S=\HH\restr S$. The density is understood to be zero off $E_j(S)$.
 \end{theorem}
 
-Write $\ee(t)=\exp(2\pi i t)$ and $\widehat\mu(\xi)=\int\ee(-\xi x)\,d\mu(x)$. The additional estimate used for Fourier decay is
+Write $\ee(t)=\exp(2\pi i t)$ and $\widehat\mu(\xi)=\int\ee(-\xi x)\,d\mu(x)$. For Fourier decay we also use the following estimate, derived at the end of this section.
 \begin{equation*}\tag{E}\label{endpoint}
  \theta(X)=\sum_{p\le X,\ p\in\PP}\log p=X+O\bigl(\sqrt X(\log X)^2\bigr)
  \qquad(X\ge 2).
@@ -88,7 +88,12 @@ We make no claim at the endpoint or about optimality.
 For each such $S$, $\dim_F S\ge 2/37$. For every integer $n\ge3$, the set $nS=\{x_1+\cdots+x_n:x_i\in S\}$ contains a nonempty open interval.
 \end{corollary}
 
-The local mass estimate from the gauge proof controls the average of $|\widehat{\nu_T}|^2$ on large intervals for each compact section $T$. Pointwise decay on one more factor then makes $(\widehat{\nu_T})^3$ integrable.
+Choose a nonempty compact section $T\subseteq S$. The local mass bound in Section~3 gives, for every $\epsilon>0$,
+\[
+ \int_{-U}^U|\widehat{\nu_T}(\xi)|^2\,d\xi\ll_{T,\epsilon} U^\epsilon
+ \qquad (U\ge1\ \text{dyadic}).
+\]
+For three summands, any positive decay exponent from Theorem~\ref{decay} now suffices. Applying the theorem with $0<\alpha<1/37$ to the third factor bounds the integral of $|\widehat{\nu_T}|^3$ over $U\le 1+|\xi|<2U$ by $O_{T,\alpha,\epsilon}(U^{\epsilon-\alpha})$. For $0<\epsilon<\alpha$ the dyadic sum converges, so $\nu_T^{*3}$ has a continuous density supported on the compact set $3T$.
 
 \paragraph{Relation to earlier work.}
 Saito \cite[Theorem 1.2]{S} proved Hausdorff dimension one in the original variable for exponents $c_1\cdots c_j$ with any bounded real sequence $c_i\ge2$. Taking $c_i=3$ gives $\dim_H W_3=1$, hence $\dim_H K=1$ by inversion on bounded pieces. The set $W_3$ has Lebesgue measure zero \cite[Theorem 1.2]{S25} and is perfect and totally disconnected \cite[Theorem 1.2]{ST}.
@@ -97,9 +102,9 @@ Saito \cite[p.~134]{S25} asks whether $W_3\cap[p^{1/3},(p+1)^{1/3})$ has dimensi
 \[
  \frac{1-d/2}{1+d+3/(q\log q)}.
 \]
-In any nonempty section in the original variable, follow a path to its $j$th prime $q_j$. Apply the construction with $q=q_j$. The map $B\mapsto B^{1/3^{j-1}}$ is bi-Lipschitz on the resulting set and sends it into the prescribed section, since $q_j$ determines all earlier primes. Let $j\to\infty$ and then $d\downarrow0$.
+In any nonempty section in the original variable, follow a path to its $j$th prime $q_j$. Apply the construction with $q=q_j$. The map $B\mapsto B^{1/3^{j-1}}$ is bi-Lipschitz on the resulting set and sends it into the prescribed section, since $q_j$ determines all earlier primes. Letting $j\to\infty$ and then $d\downarrow0$ gives dimension one. By Lemma~\ref{short}, every sufficiently large first prime starts an infinite path.
 
-Our aim is to find an exact gauge at dimension one and to prove Fourier decay for the resulting Hausdorff measure. For a parent labelled $p$, its children occupy a proportion asymptotic to $1/(3\log p)$ of its length. The identity $R(3L)=3LR(L)$ compensates for this loss at $L=\log p$. A bound with leading constant one on arbitrary short intervals identifies the limiting measure exactly. Comparison up to constant factors would not transfer the stated rate of Fourier decay.
+We refine this dimension statement by identifying an exact gauge and proving Fourier decay for the associated Hausdorff measure. For a parent labelled $p$, its children occupy a proportion asymptotic to $1/(3\log p)$ of its length. The identity $R(3L)=3LR(L)$ compensates for this loss at $L=\log p$. A bound with leading constant one on arbitrary short intervals identifies the limiting measure exactly. Comparison up to constant factors would not transfer the stated rate of Fourier decay.
 
 \paragraph{Arithmetic inputs.}
 The proof of Theorem~\ref{exact} in Sections~2--3 uses the short-interval prime number theorem of Guth and Maynard \cite[Corollary 1.3]{GM} and an elementary sieve. The only direct use of \eqref{endpoint} in Sections~2--5 is the low-frequency estimate in Section~5. The Lean proofs use the stronger Chebyshev estimate for both the gauge and Fourier decay.
@@ -221,7 +226,7 @@ For intervals $J$ of length $r\downarrow0$ one has, uniformly,
 \end{equation}
 \end{proposition}
 \begin{proof}
-Take $x\in J$ on the first section, otherwise there is nothing to prove. Choose $j$ so that $\ell_j\le r<\ell_{j-1}$ along $x$. This index tends uniformly to infinity by finiteness of every fixed level. Set
+If $J$ misses the fixed first section, there is nothing to prove. Otherwise choose $x$ in their intersection. Take $j$ so that $\ell_j\le r<\ell_{j-1}$ along $x$. This index tends uniformly to infinity by finiteness of every fixed level. Set
 \[
  T=\log(1/r),\quad N=N_j,\quad N_-=N_{j-1},\quad t=N-T,\quad H=e^t.
 \]
@@ -260,7 +265,7 @@ The product bound in \eqref{balance} gives a uniform $O(b_1(p_0))$ bound for the
 \end{equation}
 This is summable even over integers. Countable additivity and dominated convergence give \eqref{mass} for $K$.
 
-On $I_j(p)$, $m\log(1/x)=\log p+O(1/p)$, so the integral in \eqref{approx} over that cylinder is $(1+O(1/p))b_j(p)$ for large $p$. On a fixed first section these measures converge on every fixed prefix to the masses constructed above. To test a continuous function on the compact ambient interval $[0,1]$, first choose a fixed level with small oscillation on each cell and replace the function there by a constant. The uniform mass bound controls this error. For all first primes together use \eqref{majorant} again. This proves the claimed weak convergence.
+For $p\in\mathcal P_j(S)$ we have $m\log(1/x)=\log p+O(1/p)$ on $I_j(p)$, so the integral in \eqref{approx} over this interval is $(1+O(1/p))b_j(p)$ for large $p$. For a section $S$ at level $k$, summing over descendants of any fixed interval $I_l(q)$ with $l\ge k$ and $q\in\mathcal P_l(S)$ gives $\nu_{j,S}(I_l(q))\to v(I_l(q))$ as $j\to\infty$. To test a continuous function on the compact ambient interval $[0,1]$, first choose a fixed level with small oscillation on each cell and replace the function there by a constant. The uniform mass bound controls this error. For all first primes together use \eqref{majorant} again. This proves the claimed weak convergence.
 \end{proof}
 
 For a nonempty section $S$ ending in the label $p$ let $U=\{A\in W_3:A^{-1}\in S\}$. Then
@@ -270,6 +275,8 @@ For a nonempty section $S$ ending in the label $p$ let $U=\{A\in W_3:A^{-1}\in S
 Indeed $1<A\le p+1$ on $U$. Inversion is $1$-Lipschitz on $U$ and $(p+1)^2$-Lipschitz on $S$. For $c\ge1$ and $cr\le e^{-1}$, monotonicity of $R$ on $[1,\infty)$ gives $h(cr)\le c h(r)$. Intersecting covers with the domain before applying either map proves the inequalities. Since $h(r)=o(r^s)$ for $0<s<1$, positivity also gives $\dim_H U=\dim_H S=1$.
 
 \section{An exponential sum with piecewise constant weights}
+In Section~5 we estimate the Fourier transform of $\nu_S$ by taking differences of successive approximations in \eqref{approx}. For $m=3^j$ and $t=x^{-m}$, the parent label $\fl{t^{1/3}}$ changes only at cubes. On $[P,2P)$ the indicator of the allowed parents therefore changes $O(P^{1/3})$ times. Writing $t=n+v$ gives the phase $-\xi(n+v)^{-1/m}$, which we treat below for either sign of $\xi$.
+
 This section is independent of \eqref{endpoint}. Write $\Lambda$ for the von Mangoldt function. Factors $P^{o(1)}$ below allow $O_\epsilon(P^\epsilon)$ for every $\epsilon>0$, uniformly for fixed bounds on the constants in the hypotheses.
 
 \begin{proposition}\label{prime}
@@ -348,7 +355,7 @@ Taking square roots and summing the $O((\log P)^2)$ dyadic rectangles gives \eqr
 \end{proof}
 
 
-\section{Summing Fourier differences}
+\section{Fourier decay and sumsets}
 \begin{proof}[Proof of Theorem~\ref{decay}]
 Start at $k=1$ for $S=K$ and at the specified level $k$ for a section. Abbreviate $\nu_{j,S}$ to $\nu_j$. For $j>k$ put $m=3^j$ and $t=x^{-m}$. Write $D_{j,P}$ for the contribution of $P\le t<2P$, $P=2^l$, $l\ge0$, to $\widehat\nu_j(\xi)-\widehat\nu_{j-1}(\xi)$. Set
 \[
@@ -363,7 +370,7 @@ By \eqref{triple}, $R(\log t)=(\log t)R((\log t)/3)$. Changing variables gives, 
  \qquad
  a(t)=\frac{R((\log t)/3)}{m t^{1+1/m}} .
 \end{equation}
-Here and below $\|a\|_\infty+\Var(a)\ll P^{-1-1/m+o(1)}$ by \eqref{triple} and $\log R(\log P)=o(\log P)$. Write $F=|\xi|P^{-1/m}/m$ as before.
+Here and below $\|a\|_\infty+\Var(a)\ll P^{-1-1/m+o(1)}$ by \eqref{triple} and $\log R(\log P)=o(\log P)$. Write $F=|\xi|P^{-1/m}/m$ and $\delta=1/36$ as in Proposition~\ref{prime}.
 
 \emph{Low frequencies, $F\le P^{1/2-\delta}$.}
 On every subinterval the primitive of the parenthesis in \eqref{diff} measured from the left endpoint is $O(\sqrt P(\log P)^2)$ by \eqref{endpoint}. The two cut unit intervals cost $O(\log P)$ and replacing $\log t$ by $\log\fl t$ on full units costs $O(1)$ in total. The phase has variation $O(F)$, while $w$ has variation $O(P^{1/3})$. Since the exponential and $w$ have modulus at most one,
@@ -392,7 +399,9 @@ For $|\xi|\ge2$ and $0<\alpha<1/37$, all three bounds give
  |\xi|^\alpha |D_{j,P}|
  \ll P^{-\delta+\alpha(1+\delta)-(1-\alpha)/m+o(1)}.
 \end{equation}
-Indeed in the first two ranges $|\xi|\le mP^{1+\delta+1/m}$. In the last use $|\xi|=mFP^{1/m}$ and $F^{\alpha-1}\le P^{(1+\delta)(\alpha-1)}$. The saving $\delta-\alpha(1+\delta)=(1-37\alpha)/36$ is strictly positive. Write $n=j-k-1\ge0$. On nonzero blocks, $l+1\ge m/3=3^{j-1}$ gives $l\ge n$, so write $l=n+b$ with $b\ge0$. Put $\eta=(1-37\alpha)/36$ and $q=2^{-\eta/3}$. Absorbing the $o(1)$ in \eqref{margin} gives
+Indeed in the first two ranges $|\xi|\le mP^{1+\delta+1/m}$. In the last use $|\xi|=mFP^{1/m}$ and $F^{\alpha-1}\le P^{(1+\delta)(\alpha-1)}$. The saving $\delta-\alpha(1+\delta)=(1-37\alpha)/36$ is strictly positive.
+
+Write $n=j-k-1\ge0$. On nonzero blocks, $l+1\ge m/3=3^{j-1}$ gives $l\ge n$, so write $l=n+b$ with $b\ge0$. Put $\eta=(1-37\alpha)/36$ and $q=2^{-\eta/3}$. Absorbing the $o(1)$ in \eqref{margin} gives
 \[
  |D_{j,P}|\ll_\alpha (1+|\xi|)^{-\alpha}q^{n+b}.
 \]
@@ -414,7 +423,7 @@ Fix $0<\epsilon<\alpha<1/37$. For any interval $J$ of length $0<r\le1$,
 \]
 Indeed, $\mu$ is a restriction of the measure on a first section. Apply Proposition~\ref{sharp} and the measure identification for small $r$, using $h(r)=o(r^{1-\epsilon})$. For the remaining lengths use finiteness.
 
-We give a direct proof of the Fourier average estimate (compare the Gaussian argument in \cite[\S3.8, pp.~44--45]{Mattila}). Let $\sigma$ be the image of $\mu\times\mu$ under $(x,y)\mapsto x-y$. Integrating the bound for $\mu(J+y)$ in $y$ gives the same estimate for $\sigma(J)$. By Fubini,
+For a proof of the mean square estimate by smoothing, see \cite[\S3.8, pp.~44--45, following (3.52)]{Mattila}. Here we use the Fourier transform of the indicator of $[-U,U]$. Let $\sigma$ be the image of $\mu\times\mu$ under $(x,y)\mapsto x-y$. Integrating the bound for $\mu(J+y)$ in $y$ gives the same estimate for $\sigma(J)$. By Fubini,
 \[
  \int_{-U}^U|\widehat\mu(\xi)|^2\,d\xi
  =\int K_U(t)\,d\sigma(t),\qquad
