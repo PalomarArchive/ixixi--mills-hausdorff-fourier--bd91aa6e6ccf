@@ -33,3 +33,7 @@ rev = "0e52d7b1a83fb548f6395546828a923a2e3d9627"
 name = "mills-analytic-rigidity"
 git = "https://github.com/ixixi/mills-analytic-rigidity"
 rev = "e095ed4fa39445c3ab73e4965e67dbfd3c7763da"
+
+[[lean_lib]]
+name = "MillsReview"
+roots = ["MillsReview.Challenge", "MillsReview.Solution"]

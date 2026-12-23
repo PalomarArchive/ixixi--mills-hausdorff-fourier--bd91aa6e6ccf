@@ -74,7 +74,7 @@ def mass (s : ℝ) (p : ℕ) := (p:ℝ)^(-s)
 
 variable {c B s : ℝ}
 
-private theorem dominates {a b K : ℝ} (hab : a < b) (hk : 0 < K) :
+theorem dominates {a b K : ℝ} (hab : a < b) (hk : 0 < K) :
     ∀ᶠ x : ℝ in atTop, K * log x * x^a < x^b := by
   have h := (isLittleO_log_rpow_atTop (sub_pos.mpr hab)).bound
     (by positivity : 0 < 1/(2*K))
@@ -89,10 +89,9 @@ private theorem dominates {a b K : ℝ} (hab : a < b) (hk : 0 < K) :
 
 /-- Once half of the children have failed, their total mass pays for
 the parent at least twice over. -/
-theorem expansion (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1) :
+theorem expand_to {u : ℝ} (hb : 0 < B) (hs : 0 < s) (ha : c*s - u < c-1) :
     ∀ᶠ p : ℕ in atTop, Good c B p → ∀ n, lost c B (n+1) p →
-      2 * mass s p ≤ ∑ q ∈ (pool c p).filter (lost c B n), mass s q := by
-  have ha : c*s - s < c-1 := by nlinarith
+      2 * mass u p ≤ ∑ q ∈ (pool c p).filter (lost c B n), mass s q := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually (dominates ha
     (by positivity : (0:ℝ) < 32*B * 2^s)),
     tendsto_natCast_atTop_atTop.eventually (eventually_gt_atTop (1:ℝ))]
@@ -104,13 +103,13 @@ theorem expansion (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1) :
     rw [lost] at hl
     exact_mod_cast (show (pool c p).card ≤ 2 * R.card from hl.resolve_left (not_not.mpr hg))
   have h1 := (pool_bound hp1 hb hg).trans (mul_le_mul_of_nonneg_left h0 (by positivity))
-  have h2 : 2 * mass s p * (2*(p:ℝ)^c)^s ≤ R.card := by
+  have h2 : 2 * mass u p * (2*(p:ℝ)^c)^s ≤ R.card := by
     rw [mass, mul_rpow (by norm_num) (by positivity), ← rpow_mul pp.le,
-      show 2 * (p:ℝ)^(-s)*(2^s*(p:ℝ)^(c*s)) = 2*2^s*((p:ℝ)^(c*s)*(p:ℝ)^(-s)) by ring,
+      show 2 * (p:ℝ)^(-u)*(2^s*(p:ℝ)^(c*s)) = 2*2^s*((p:ℝ)^(c*s)*(p:ℝ)^(-u)) by ring,
       ← rpow_add pp, ← sub_eq_add_neg]
     apply le_of_mul_le_mul_left _ (show 0 < 16*B*log p by positivity)
     linarith
-  have h3 : 2 * mass s p ≤ (R.card:ℝ) * (2*(p:ℝ)^c)^(-s) := by
+  have h3 : 2 * mass u p ≤ (R.card:ℝ) * (2*(p:ℝ)^c)^(-s) := by
     rw [rpow_neg (by positivity), ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
     exact h2
   refine h3.trans ?_
@@ -119,50 +118,65 @@ theorem expansion (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1) :
   have hh := member (mem_filter.mp hq).1
   exact rpow_le_rpow_of_nonpos (by exact_mod_cast hh.1.pos) hh.2.2.1 (by linarith)
 
+theorem expansion (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1) :
+    ∀ᶠ p : ℕ in atTop, Good c B p → ∀ n, lost c B (n+1) p →
+      2 * mass s p ≤ ∑ q ∈ (pool c p).filter (lost c B n), mass s q :=
+  expand_to hb hs (by nlinarith)
+
 def Scarce (c B s : ℝ) : Prop :=
   ∃ D : ℝ, ∀ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ ¬Good c B p) → ∑ p ∈ S, mass s p ≤ D
 
+theorem lost_bound (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
+    {D : ℝ} (hD : ∀ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ ¬Good c B p) → ∑ p ∈ S, mass s p ≤ D) :
+    ∃ K : ℕ, ∀ n (S : Finset ℕ), (∀ p ∈ S, K ≤ p ∧ p.Prime ∧ lost c B n p) →
+      ∑ p ∈ S, mass s p ≤ 2*D := by
+  have hd : 0 ≤ D := by simpa using hD ∅ (by simp)
+  obtain ⟨M,hM⟩ := eventually_atTop.mp (expansion hc hb hs ht)
+  let K := max M 2
+  refine ⟨K,?_⟩
+  intro n S hp
+  induction n generalizing S with
+  | zero =>
+    have hS : S = ∅ := eq_empty_iff_forall_notMem.mpr fun p he => (hp p he).2.2
+    simp [hS,hd]
+  | succ n ih =>
+    let T := S.filter (Good c B)
+    let R (p : ℕ) := (pool c p).filter (lost c B n)
+    have hT : T ⊆ S := filter_subset _ _
+    have hi := ih (T.biUnion R) (by
+      intro q hq
+      obtain ⟨p,hp',hr⟩ := mem_biUnion.mp hq
+      obtain ⟨hm,hl⟩ := mem_filter.mp hr
+      have hu := hp p (hT hp')
+      have h1 : 1 ≤ (p:ℝ) := by exact_mod_cast hu.2.1.one_lt.le
+      have h2 := (self_le_rpow_of_one_le h1 hc.le).trans (member hm).2.1
+      exact ⟨hu.1.trans (by exact_mod_cast h2),(member hm).1,hl⟩)
+    have hx : (T : Set ℕ).PairwiseDisjoint R := by
+      intro p _ q _ hpq
+      rcases hpq.lt_or_gt with h|h
+      · exact (disjoint hc h).mono (filter_subset _ _) (filter_subset _ _)
+      · exact (disjoint hc h).symm.mono (filter_subset _ _) (filter_subset _ _)
+    rw [sum_biUnion hx] at hi
+    have hh : 2 * ∑ p ∈ T, mass s p ≤ 2*D := by
+      rw [mul_sum]
+      refine (sum_le_sum ?_).trans hi
+      intro p h
+      obtain ⟨hk,_,hl⟩ := hp p (hT h)
+      exact hM p (by unfold K at hk;omega) (mem_filter.mp h).2 n hl
+    have hu := hD (S \ T) (fun p h => ⟨(hp p (mem_sdiff.mp h).1).2.1, fun hg =>
+      (mem_sdiff.mp h).2 (mem_filter.mpr ⟨(mem_sdiff.mp h).1,hg⟩)⟩)
+    rw [← sum_sdiff hT]
+    linarith
 private theorem roots (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
     (hpoor : Scarce c B s) (N : ℕ) :
     ∃ p ≥ N, p.Prime ∧ ∀ n, ¬lost c B n p := by
   obtain ⟨D,hD⟩ := hpoor
   have hd : 0 ≤ D := by simpa using hD ∅ (by simp)
-  obtain ⟨M,hM⟩ := eventually_atTop.mp (expansion hc hb hs ht)
-  let K := max N (max M 2)
+  obtain ⟨M,hM⟩ := lost_bound hc hb hs ht hD
+  let K := max N M
   have bound (n) (S : Finset ℕ) (hp : ∀ p ∈ S, K ≤ p ∧ p.Prime ∧ lost c B n p) :
-      ∑ p ∈ S, mass s p ≤ 2*D := by
-    induction n generalizing S with
-    | zero =>
-      have hS : S = ∅ := eq_empty_iff_forall_notMem.mpr fun p he => (hp p he).2.2
-      simp [hS,hd]
-    | succ n ih =>
-      let T := S.filter (Good c B)
-      let R (p : ℕ) := (pool c p).filter (lost c B n)
-      have hT : T ⊆ S := filter_subset _ _
-      have hi := ih (T.biUnion R) (by
-        intro q hq
-        obtain ⟨p,hp',hr⟩ := mem_biUnion.mp hq
-        obtain ⟨hm,hl⟩ := mem_filter.mp hr
-        have hu := hp p (hT hp')
-        have h1 : 1 ≤ (p:ℝ) := by exact_mod_cast hu.2.1.one_lt.le
-        have h2 := (self_le_rpow_of_one_le h1 hc.le).trans (member hm).2.1
-        exact ⟨hu.1.trans (by exact_mod_cast h2),(member hm).1,hl⟩)
-      have hx : (T : Set ℕ).PairwiseDisjoint R := by
-        intro p _ q _ hpq
-        rcases hpq.lt_or_gt with h|h
-        · exact (disjoint hc h).mono (filter_subset _ _) (filter_subset _ _)
-        · exact (disjoint hc h).symm.mono (filter_subset _ _) (filter_subset _ _)
-      rw [sum_biUnion hx] at hi
-      have hh : 2 * ∑ p ∈ T, mass s p ≤ 2*D := by
-        rw [mul_sum]
-        refine (sum_le_sum ?_).trans hi
-        intro p h
-        obtain ⟨hk,_,hl⟩ := hp p (hT h)
-        exact hM p (by unfold K at hk;omega) (mem_filter.mp h).2 n hl
-      have hu := hD (S \ T) (fun p h => ⟨(hp p (mem_sdiff.mp h).1).2.1, fun hg =>
-        (mem_sdiff.mp h).2 (mem_filter.mpr ⟨(mem_sdiff.mp h).1,hg⟩)⟩)
-      rw [← sum_sdiff hT]
-      linarith
+      ∑ p ∈ S, mass s p ≤ 2*D :=
+    hM n S (fun p h => ⟨(le_max_right N M).trans (hp p h).1,(hp p h).2⟩)
   by_contra! hbad
   suffices Summable (fun p : Nat.Primes => (p : ℝ)^(-s)) by
     linarith [Nat.Primes.summable_rpow.mp this]
@@ -190,13 +204,17 @@ private theorem roots (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
 
 /-- A finite weighted sum over poor prime parents suffices for pruning.
 There is no restriction on how these parents cluster in short intervals. -/
-theorem tree (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
-    (hpoor : Scarce c B s) : Nonempty (PrimeTree c) := by
+theorem retained_tree (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
+    (hpoor : Scarce c B s) :
+    ∃ T : PrimeTree c, ∀ᶠ p : ℕ in atTop, p.Prime → p ∉ T.labels → ∃ n, lost c B n p := by
   obtain ⟨N,hN⟩ := eventually_atTop.mp
     (tendsto_natCast_atTop_atTop.eventually
       (dominates (by linarith : (0:ℝ) < c-1) (show 0 < 16*B by positivity)))
   let G := {p : ℕ | N ≤ p ∧ p.Prime ∧ ∀ n, ¬lost c B n p}
-  refine ⟨G,roots hc hb hs ht hpoor N,fun _ h => h.2.1,16*B,by positivity,?_⟩
+  refine ⟨⟨G,roots hc hb hs ht hpoor N,fun _ h => h.2.1,16*B,by positivity,?_⟩,?_⟩
+  rotate_left
+  · filter_upwards [eventually_ge_atTop N] with p hp hq h
+    exact not_forall_not.mp (fun hn => h ⟨hp,hq,hn⟩)
   intro p hp
   obtain ⟨hNp,hpr,hall⟩ := hp
   have hp1 : 1 < (p:ℝ) := by exact_mod_cast hpr.one_lt
@@ -236,16 +254,20 @@ theorem tree (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
     · have hp' : 0 < (p+1:ℝ) := by positivity
       simpa only [log_rpow hp'] using log_lt_log (by positivity) hhi
 
+theorem tree (hc : 1 < c) (hb : 0 < B) (hs : 0 < s) (ht : s < 1)
+    (hpoor : Scarce c B s) : Nonempty (PrimeTree c) :=
+  ⟨(retained_tree hc hb hs ht hpoor).choose⟩
+
 /-- Any fixed power saving on dyadic intervals is sufficient. -/
 def FewPoor (c B : ℝ) : Prop :=
   ∃ a D : ℝ, 0 ≤ a ∧ a < 1 ∧ 0 < D ∧ ∀ᶠ Y : ℝ in atTop, ∀ S : Finset ℕ,
     (∀ p ∈ S, p.Prime ∧ ¬Good c B p ∧ Y ≤ p ∧ (p:ℝ) < 2*Y) →
     (S.card:ℝ) ≤ D*Y^a
 
-theorem FewPoor.scarce (h : FewPoor c B) :
-    ∃ s : ℝ, 0 < s ∧ s < 1 ∧ Scarce c B s := by
-  obtain ⟨a,D,ha,ha',hD,h⟩ := h
-  obtain ⟨s,hs,hs'⟩ := exists_between ha'
+theorem scarce_of_dyadic {a D : ℝ} (ha : 0 ≤ a) (hs : a < s) (hD : 0 < D)
+    (h : ∀ᶠ Y : ℝ in atTop, ∀ S : Finset ℕ,
+      (∀ p ∈ S, p.Prime ∧ ¬Good c B p ∧ Y ≤ p ∧ (p:ℝ) < 2*Y) →
+      (S.card:ℝ) ≤ D*Y^a) : Scarce c B s := by
   have hsp := ha.trans_lt hs
   obtain ⟨N,hN⟩ := eventually_atTop.mp
     ((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ) < 2)).eventually h)
@@ -299,7 +321,7 @@ theorem FewPoor.scarce (h : FewPoor c B) :
       rw [← sum_sdiff hT, sum_range_succ, mul_add]
       unfold U at hm
       linarith
-  refine ⟨s,hsp,hs', C + D * ∑' k : ℕ, r^k, ?_⟩
+  refine ⟨C + D * ∑' k : ℕ, r^k, ?_⟩
   intro S hp
   let n := S.sup id
   have hv (p) (hh : p ∈ S) : p < 2^n :=
@@ -307,6 +329,12 @@ theorem FewPoor.scarce (h : FewPoor c B) :
   exact (bound n S fun p h => ⟨(hp p h).1,(hp p h).2,hv p h⟩).trans
     (add_le_add_right (mul_le_mul_of_nonneg_left
       ((summable_geometric_of_lt_one hr.le h1).sum_le_tsum _ fun k _ => (pow_pos hr _).le) hD.le) _)
+
+theorem FewPoor.scarce (h : FewPoor c B) :
+    ∃ s : ℝ, 0 < s ∧ s < 1 ∧ Scarce c B s := by
+  obtain ⟨a,D,ha,ha',hD,h⟩ := h
+  obtain ⟨s,hs,hs'⟩ := exists_between ha'
+  exact ⟨s,ha.trans_lt hs,hs',scarce_of_dyadic ha hs hD h⟩
 
 theorem tree_of_fewPoor (hc : 1 < c) (hb : 0 < B) (h : FewPoor c B) :
     Nonempty (PrimeTree c) := by

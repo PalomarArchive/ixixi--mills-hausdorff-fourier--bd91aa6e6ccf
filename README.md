@@ -70,13 +70,22 @@ The [revised classification](https://github.com/ixixi/mills-analytic-rigidity/bl
 * [SpectralParents](MillsMeasure/SpectralParents.lean) uses these estimates with [DetectorSpectrum](MillsMeasure/DetectorSpectrum.lean), [TrivialBound](MillsMeasure/TrivialBound.lean), [LocalKernel](MillsMeasure/LocalKernel.lean) and [LogWindows](MillsMeasure/LogWindows.lean). For $1<c\le 2$, `MillsMeasure.integer_parents` bounds the number of **integer** parents with $480\log p\,|Q(p)|<p^{c-1}$ in $[Y,2Y)$ by $D Y^{2-c}(\log Y)^2$. The constant $D$ is absolute. The starting scale may depend on $c$. Above two, [PrimeBranching](MillsMeasure/PrimeBranching.lean) supplies the required branching directly.
 * [Variance](MillsMeasure/Variance.lean) and [PoorCount](MillsMeasure/PoorCount.lean) give an alternative proof from a relative mean square, with $512$ in place of $480$. Only the alternative `product_of_selberg` takes the implication in [Cully-Hugill and Dudek, Theorem 1](https://arxiv.org/pdf/2206.00433v2) as an external input.
 
-The following checks cover 29 declarations, including the all-base classification and the separate mean-square reduction.
+[AllBases](MillsMeasure/AllBases.lean) proves $\dim_H W_c=1$ for every real $c>1$. For $1<c\le 2$ the number of primes $Y\le p<2Y$ for which the section $\lfloor x^c\rfloor=p$ has dimension below one is $O(Y^{2-c}(\log Y)^2)$, with an absolute constant and a starting scale depending on $c$. For $c>2$ every sufficiently large prime gives a section of dimension one.
+
+* [Retained](MillsMeasure/Retained.lean) bounds the primes lost after the initial pruning step with a second exponent. [FullTail](MillsMeasure/FullTail.lean) retains all large primes for $c>2$.
+* [TreeDimension](MillsMeasure/TreeDimension.lean) proves the dimension of each section on a prime tree. It uses a decoder with every Hölder exponent between zero and one.
+
+The following checks cover 36 declarations, including the all-base classification and the separate mean-square reduction.
 
 ```bash
-lake build MillsMeasure.Rigidity MillsMeasure.PoorCount
+lake build MillsMeasure.AllBases MillsMeasure.PoorCount
 lake env lean -DwarningAsError=true checks/Rigidity.lean
 lake env lean -DwarningAsError=true checks/PoorCount.lean
 ```
+
+## Independent statements for the two papers
+
+[MillsReview/Challenge.lean](MillsReview/Challenge.lean) states the all-base classification, the dimension theorem, the gauge identity for level costs, the transform bound and the interval in every sum with at least three summands. [Solution.lean](MillsReview/Solution.lean) imports the proofs separately. Only the statement templates have proof placeholders. Run `lake build MillsReview.Challenge MillsReview.Solution` before `lake comparator`. The additional weak convergence and Fourier dimension assertions are in [Statements.lean](MillsMeasure/Statements.lean).
 
 ## Reproduce
 

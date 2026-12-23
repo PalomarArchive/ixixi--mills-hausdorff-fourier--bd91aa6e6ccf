@@ -1,5 +1,5 @@
 import MillsMeasure.Prune
-import MillsMeasure.Rigidity
+import MillsMeasure.AllBases
 
 #check MillsMeasure.rich_parents
 #check MillsMeasure.tree_gt_two
@@ -58,3 +58,17 @@ import MillsMeasure.Rigidity
 #print axioms MillsMeasure.integer_parents
 #check MillsMeasure.selfMaps_gt_one
 #print axioms MillsMeasure.selfMaps_gt_one
+#check MillsMeasure.Prune.tree_with_error
+#print axioms MillsMeasure.Prune.tree_with_error
+#check MillsMeasure.Prune.retained_count
+#print axioms MillsMeasure.Prune.retained_count
+#check MillsMeasure.firstPrimeSection_dim
+#print axioms MillsMeasure.firstPrimeSection_dim
+#check MillsMeasure.full_tail
+#print axioms MillsMeasure.full_tail
+#check MillsMeasure.dimension_all
+#print axioms MillsMeasure.dimension_all
+#check MillsMeasure.dimension_tail
+#print axioms MillsMeasure.dimension_tail
+#check MillsMeasure.dimension_exceptions
+#print axioms MillsMeasure.dimension_exceptions
