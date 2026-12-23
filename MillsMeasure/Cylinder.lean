@@ -42,7 +42,7 @@ theorem child_subset (hm : 0 < m) (hp : 0 < p) (hl : p^3 ≤ q) (hu : q + 1 ≤ 
   · rw [← edge_cube hm hp]
     exact ha (pow_pos hp _) hq hl
 
-private theorem deriv_edge (hm : 0 < m) (hp : 0 < p) :
+theorem deriv_edge (hm : 0 < m) (hp : 0 < p) :
     HasDerivAt (edge m) (-(edge m p / (m * p))) p := by
   convert hasDerivAt_rpow_const (p := -(1 / m)) (Or.inl hp.ne') using 1
   · rfl

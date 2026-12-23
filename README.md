@@ -1,38 +1,48 @@
 # Reciprocals of Mills numbers
 
-Partial Lean 4 formalization for *An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers* by Yuri Odagiri, 23 December 2026.
+Lean 4 proofs of the main results in *An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers*, Yuri Odagiri, preprint, 23 December 2026.
 
-A Mills number here is a real $A>1$ such that $\lfloor A^{3^j}\rfloor$ is prime for every integer $j\ge 1$. Let $K$ be the set of their reciprocals. We study Hausdorff measure with diameter cost
+Let $K$ consist of the reciprocals of the real numbers $A>1$ for which $\lfloor A^{3^j}\rfloor$ is prime for every integer $j\ge 1$. A section fixes a finite initial sequence of these primes. It suffices to fix the last one, since taking the integer cube root recovers its predecessor. Throughout, $S$ denotes $K$ or any nonempty section. In Lean this condition is `MillsMeasure.Admissible S`, and the index $n$ represents $j=n+1$.
+
+The gauge uses diameters. Set $h(0)=0$, use the following formula for $0<r\le e^{-1}$, and extend constantly for larger radii.
 
 $$
 h(r)=rR(\log(1/r)),\qquad
 R(L)=\sqrt L\exp\left(\frac{(\log L)^2}{2\log 3}\right).
 $$
 
-The formula for $h$ is used near zero. The Lean index $n$ means $j=n+1$, so the first test uses $A^3$. The Fourier kernel is $\exp(-2\pi i x\xi)$.
+## Results
 
-## Scope of the proofs
+The main statements are in [Statements.lean](MillsMeasure/Statements.lean) and [Proposition.lean](MillsMeasure/Proposition.lean), in the namespace `MillsMeasure`.
 
-The project checks the geometry, the reduction of exact measure to local estimates, and the implication from Fourier decay to an interval in a sumset. **The exact mass and Fourier decay of the Mills measure still have unproved inputs in Lean.** All theorem names below are in the namespace `MillsMeasure`.
+| Declaration | Conclusion |
+|---|---|
+| `theorem_1_1` | $0<\mathcal H^h(S)<\infty$. The costs of all level cylinders meeting $S$ sum to this mass in the limit. The finite-stage measures converge weakly to the restriction of $\mathcal H^h$ to $S$. |
+| `theorem_1_2` | For every $0<\alpha<1/37$, the Fourier integral of that restriction, with kernel $\exp(-2\pi i x\xi)$, is bounded in modulus by $C_{S,\alpha}(1+\lvert\xi\rvert)^{-\alpha}$ for every real frequency. |
+| `corollary_1_3` | The Fourier dimension of $S$ is at least $2/37$. For every integer $n\ge38$, an open interval consists of sums of $n$ points of $S$, with the summands given by a function on `Fin n`. |
+| `proposition_4_1` | Uniform von Mangoldt sum bound on subintervals of $[P,2P)$ with $O(P^{1/3})$ changes of the sampled weight, shift $0\le v\le1$, $9\le m\le C\log P$, and $P^{1/2-1/36}\le \lvert\xi\rvert P^{-1/m}/m\le P^{1+1/36}$. |
 
-| Source | Main declarations | What is checked |
-|---|---|---|
-| [Gauge](MillsMeasure/Gauge.lean) | `gauge_triple`, `gauge_mono`, `gauge_tendsto_zero` | $R(3L)=3LR(L)$ for $L>0$, monotonicity on $[0,e^{-1}]$ and the limit at zero |
-| [Cylinder](MillsMeasure/Cylinder.lean) | `child_subset`, `parent_child_width` | Nesting and two explicit bounds for the width ratio, uniform in $m\ge1$ |
-| [Paths](MillsMeasure/Paths.lean), [Existence](MillsMeasure/Existence.lean) | `compact_cylinder`, `K_nonempty`, `not_isClosed_K` | Nonemptiness of $K$ and compactness of fixed sections. Zero belongs to the closure of $K$ and lies outside $K$ |
-| [GaugeMeasure](MillsMeasure/GaugeMeasure.lean), [Identification](MillsMeasure/Identification.lean) | `identify_of_covers`, `section_identification` | Sharp small-interval and cylinder estimates imply exact restricted measure and convergence of level costs for a positive finite measure carried by the section |
-| [Global](MillsMeasure/Global.lean) | `split_levelCost`, `global_identification` | The first sections partition the costs. The local hypotheses and a summable majorant yield the full identity |
-| [PrimeEstimates](MillsMeasure/PrimeEstimates.lean) | `theta_interval`, `prime_count_bounds` | A bound on the Chebyshev function $\psi$ implies quantitative endpoint estimates, including a two-sided count on $(x,y]$ |
-| [Exponents](MillsMeasure/Exponents.lean), [Decay](MillsMeasure/Decay.lean) | `typeII_savings`, `dyadic_margin`, `decay_of_blocks` | Exponent comparisons for $\alpha<1/37$ and summation of geometrically bounded dyadic differences, assuming the decomposition, starting bound and convergence |
-| [Inversion](MillsMeasure/Inversion.lean), [Sumset](MillsMeasure/Sumset.lean) | `interval_of_decay`, `section_interval_38` | For a compact carrier of a nonzero finite positive measure with decay of order $\alpha$, the actual $n$-fold sum contains an open interval when $n\alpha>1$ |
+[MainResults.lean](MillsMeasure/MainResults.lean) also proves `exact_gauge` and `exact_prefix`, identifying the tree measures with the restricted Hausdorff measures. The arguments start from [descendant masses](MillsMeasure/PathMass.lean), construct [finite Borel measures](MillsMeasure/TreeMeasure.lean), and prove the [sharp interval bound](MillsMeasure/Sharp.lean) and the [summable estimate over first primes](MillsMeasure/Majorant.lean). [Weak convergence](MillsMeasure/Weak.lean) connects the densities to the same measures used in the [Fourier argument](MillsMeasure/Fourier.lean). [Fourier inversion](MillsMeasure/Inversion.lean) is applied on a compact section since $0$ belongs to the closure of $K$ but lies outside $K$.
 
-The last implication uses convolution, Schwartz test functions and Fourier inversion. The specialization to 38 summands takes decay at $2/75$ on that section. Decay at $1/38$ gives the 39-summand result.
+## Arithmetic dependencies
 
-The construction and estimates for the path measures, the uniform majorant, weak convergence, and the weighted prime exponential sum are outside the checked proofs. The numerical estimate in [Chen, Section 2](https://arxiv.org/pdf/2612.13952v1#page=1) is the explicit hypothesis `SchoenfeldInput`. The gauge argument in the paper uses [Guth and Maynard, Corollary 1.3](https://arxiv.org/pdf/2405.20552v2#page=2) separately.
+The final results have no outstanding prime-distribution or decay hypotheses. The conditional interfaces in [PrimeEstimates.lean](MillsMeasure/PrimeEstimates.lean), [Exact.lean](MillsMeasure/Exact.lean) and [Fourier.lean](MillsMeasure/Fourier.lean) isolate the estimate used in the proof. The theorem `schoenfeld` supplies it for all real $x\ge366/5$.
+
+$$
+\lvert\psi(x)-x\rvert < \frac{\sqrt{x}(\log x)^2}{8\pi}.
+$$
+
+Both the gauge and Fourier proofs in Lean use this bound. The paper also gives a gauge argument based on [Guth and Maynard, Corollary 1.3](https://arxiv.org/pdf/2405.20552v2#page=2). The exponential sum in Proposition 4.1 is independent of this arithmetic input.
+
+- [mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) supplies the metric measure construction, Chebyshev functions and Fourier analysis.
+- [grh-lean, compact edition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact) supplies `riemannHypothesis : RiemannHypothesis`. The upstream project credits Levent Alpöge with Claude.
+- [SchoenfeldRH](https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627) supplies `SchoenfeldRH.schoenfeldBoundStrict_of_riemannHypothesis`. [Endpoint.lean](MillsMeasure/Endpoint.lean) converts its threshold $73.2$ to $366/5$.
+- [MillsRigidity](https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da) supplies the sieve bound `MillsRigidity.primeDiameter`.
+- [MillsUncond](https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5) supplies `MillsUncond.mills_exists'` for nonemptiness via [Sidon](https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6).
 
 ## Reproduce
 
-Use Git and elan with the included toolchain and manifest. The initial build needs access to the pinned dependencies. Fetching the mathlib cache saves build time.
+Use Git and elan from the repository root. [lean-toolchain](lean-toolchain) selects Lean 4.35.0. Keep the revisions in [lake-manifest.json](lake-manifest.json). Allow time and memory for the first build, including the two analytic number theory dependencies.
 
 ```bash
 lake resolve-deps
@@ -41,9 +51,6 @@ lake build
 lake env lean checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 68 theorems. The reference run on Lean 4.35.0 reported only `propext`, `Classical.choice` and `Quot.sound`. Inspect the hypotheses in the types to see which conclusions are conditional.
+[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 457 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `lake env leanchecker MillsMeasure`.
 
-- [mathlib at 56a00585](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679)
-- [MillsUncond at 36de9012](https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5) supplies the unconditional existence theorem via [Sidon at 735de6d7](https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6). This input is used only for nonemptiness and results depending on it.
-
-Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) drafted and tested the Lean development. No independent review is claimed.
+Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed and tested the Lean proofs in this repository. The build and axiom checks do not constitute independent peer review.

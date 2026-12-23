@@ -1,5 +1,2 @@
-module
-
-public import MillsMeasure.Decay
-public import MillsMeasure.Global
-public import MillsMeasure.PrimeEstimates
+import MillsMeasure.Statements
+import MillsMeasure.Proposition

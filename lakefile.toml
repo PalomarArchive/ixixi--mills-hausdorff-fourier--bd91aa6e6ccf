@@ -17,3 +17,19 @@ rev = "36de9012904ae207add5febbd9c120a1a64f20f5"
 
 [[lean_lib]]
 name = "MillsMeasure"
+
+[[require]]
+name = "GRH"
+git = "https://github.com/lsernau/grh-lean"
+rev = "72fead102f663d5c7a407964a13dc0cf9d977207"
+subDir = "grh-compact"
+
+[[require]]
+name = "SchoenfeldRH"
+git = "https://github.com/AndrewVSutherland/schoenfeld-rh-lean"
+rev = "0e52d7b1a83fb548f6395546828a923a2e3d9627"
+
+[[require]]
+name = "mills-analytic-rigidity"
+git = "https://github.com/ixixi/mills-analytic-rigidity"
+rev = "e095ed4fa39445c3ab73e4965e67dbfd3c7763da"
