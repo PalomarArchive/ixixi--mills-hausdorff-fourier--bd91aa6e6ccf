@@ -1,5 +1,7 @@
 # Reciprocals of Mills numbers
 
+[Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
+
 Lean 4 proofs of the main results in *An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers*, Yuri Odagiri, preprint, 23 December 2026.
 
 Let $K$ consist of the reciprocals of the real numbers $A>1$ for which $\lfloor A^{3^j}\rfloor$ is prime for every integer $j\ge 1$. A section fixes a finite initial sequence of these primes. It suffices to fix the last one, since taking the integer cube root recovers its predecessor. Throughout, $S$ denotes $K$ or any nonempty section. In Lean this condition is `MillsMeasure.Admissible S`, and the index $n$ represents $j=n+1$.
@@ -25,6 +27,8 @@ The main statements are in [Statements.lean](MillsMeasure/Statements.lean) and [
 [MainResults.lean](MillsMeasure/MainResults.lean) also proves `exact_gauge` and `exact_prefix`, identifying the tree measures with the restricted Hausdorff measures. For each nonempty section, `original_section` also gives positive finite gauge measure before inversion. [Original.lean](MillsMeasure/Original.lean) bounds this mass between the reciprocal mass and $(p+1)^2$ times that mass, where $p$ is the last fixed prime.
 
 The arguments start from [descendant masses](MillsMeasure/PathMass.lean), construct [finite Borel measures](MillsMeasure/TreeMeasure.lean), and prove the [sharp interval bound](MillsMeasure/Sharp.lean) and the [summable estimate over first primes](MillsMeasure/Majorant.lean). [Weak convergence](MillsMeasure/Weak.lean) connects the densities to the same measures used in the [Fourier argument](MillsMeasure/Fourier.lean). [Fourier inversion](MillsMeasure/Inversion.lean) is applied on a compact section since $0$ belongs to the closure of $K$ but lies outside $K$.
+
+Corollary 5.1 of the [preprint](paper/main.pdf) combines a local mass bound with Fourier decay to obtain an open interval in $nS$ for every $n\ge 3$. This further argument appears only in the paper. The Lean result above covers $n\ge 38$.
 
 ## Arithmetic dependencies
 
