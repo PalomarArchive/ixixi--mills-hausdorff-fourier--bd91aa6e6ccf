@@ -21,14 +21,21 @@ The main statements are in [Statements.lean](MillsMeasure/Statements.lean) and [
 |---|---|
 | `theorem_1_1` | $0<\mathcal H^h(S)<\infty$. The costs of all level cylinders meeting $S$ sum to this mass in the limit. The finite-stage measures converge weakly to the restriction of $\mathcal H^h$ to $S$. |
 | `theorem_1_2` | For every $0<\alpha<1/37$, the Fourier integral of that restriction, with kernel $\exp(-2\pi i x\xi)$, is bounded in modulus by $C_{S,\alpha}(1+\lvert\xi\rvert)^{-\alpha}$ for every real frequency. |
-| `corollary_1_3` | The Fourier dimension of $S$ is at least $2/37$. For every integer $n\ge38$, an open interval consists of sums of $n$ points of $S$, with the summands given by a function on `Fin n`. |
+| `corollary_1_3` | The Fourier dimension of $S$ is at least $2/37$. For every integer $n\ge3$, an open interval consists of sums of $n$ points of $S$, with the summands given by a function on `Fin n`. |
 | `proposition_4_1` | Uniform von Mangoldt sum bound on subintervals of $[P,2P)$ with $O(P^{1/3})$ changes of the sampled weight, shift $0\le v\le1$, $9\le m\le C\log P$, and $P^{1/2-1/36}\le \lvert\xi\rvert P^{-1/m}/m\le P^{1+1/36}$. |
 
 [MainResults.lean](MillsMeasure/MainResults.lean) also proves `exact_gauge` and `exact_prefix`, identifying the tree measures with the restricted Hausdorff measures. For each nonempty section, `original_section` also gives positive finite gauge measure before inversion. [Original.lean](MillsMeasure/Original.lean) bounds this mass between the reciprocal mass and $(p+1)^2$ times that mass, where $p$ is the last fixed prime.
 
-The arguments start from [descendant masses](MillsMeasure/PathMass.lean), construct [finite Borel measures](MillsMeasure/TreeMeasure.lean), and prove the [sharp interval bound](MillsMeasure/Sharp.lean) and the [summable estimate over first primes](MillsMeasure/Majorant.lean). [Weak convergence](MillsMeasure/Weak.lean) connects the densities to the same measures used in the [Fourier argument](MillsMeasure/Fourier.lean). [Fourier inversion](MillsMeasure/Inversion.lean) is applied on a compact section since $0$ belongs to the closure of $K$ but lies outside $K$.
+The arguments start from [descendant masses](MillsMeasure/PathMass.lean), construct [finite Borel measures](MillsMeasure/TreeMeasure.lean), and prove the [sharp interval bound](MillsMeasure/Sharp.lean) and the [summable estimate over first primes](MillsMeasure/Majorant.lean). [Weak convergence](MillsMeasure/Weak.lean) connects the densities to the same measures used in the [Fourier argument](MillsMeasure/Fourier.lean).
 
-Corollary 5.1 of the [preprint](paper/main.pdf) combines a local mass bound with Fourier decay to obtain an open interval in $nS$ for every $n\ge 3$. This further argument appears only in the paper. The Lean result above covers $n\ge 38$.
+For the sumset in Corollary 1.3, take a nonempty compact section $T\subseteq S$ and put $\mu=\mathcal H^h|_T$. The [Fourier average bound](MillsMeasure/FourierAverage.lean) converts short-interval mass estimates into
+
+$$
+\int_{-U}^U |\widehat\mu(\xi)|^2\,d\xi \ll_{T,\epsilon} U^\epsilon
+\qquad (U=2^k,\ k\ge 0,\ \epsilon>0).
+$$
+
+In [section_cube](MillsMeasure/Fourier.lean), pointwise decay of order $1/40$ and the average bound with $\epsilon=1/80$ give $\widehat\mu^3\in L^1$. [Fourier inversion](MillsMeasure/Inversion.lean) then gives an open interval in $3T$. Compactness matters here since $0$ belongs to the closure of $K$ but lies outside $K$. Translating the interval by $(n-3)x$ for any $x\in T$ gives the result for $n\ge3$.
 
 ## Arithmetic dependencies
 
@@ -57,6 +64,6 @@ lake build
 lake env lean checks/Verify.lean
 ```
 
-[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 461 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `LEAN_NUM_THREADS=1 lake env leanchecker -v MillsMeasure`.
+[Verify.lean](checks/Verify.lean) prints the types and axiom lists of 459 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `LEAN_NUM_THREADS=1 lake env leanchecker -v MillsMeasure`.
 
 Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed and tested the Lean proofs in this repository. The build and axiom checks do not constitute independent peer review.

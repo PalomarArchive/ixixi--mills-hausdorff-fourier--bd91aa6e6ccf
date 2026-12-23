@@ -2,6 +2,7 @@ module
 
 public import MillsMeasure.Initial
 public import MillsMeasure.Dimension
+public import MillsMeasure.FourierAverage
 
 /-! Theorem 1.2 and Corollary 1.3. The arithmetic input is the same
 one as in the exact gauge theorem. -/
@@ -80,10 +81,71 @@ theorem dimension_of_input (hs : SchoenfeldInput) {S : Set ℝ} (h : Admissible 
   dimension_of_section_decay hs h fun j p hp _ _ ha ha' =>
     decay_of_input hs (Or.inr ⟨j,p,hp,rfl⟩) ha ha'
 
+/-- The sharp short-interval estimate gives arbitrarily slow growth of the
+dyadic mean squares on every nonempty section. -/
+theorem section_average (hs : SchoenfeldInput) {j p : ℕ} (hp : p ∈ labels K j)
+    {ε : ℝ} (he : 0 < ε) :
+    ∃ D : ℝ, 0 < D ∧ ∀ n : ℕ,
+      ∫ ξ in Icc (-(2:ℝ)^n) (2^n), ‖transform (node j p) ξ‖^2 ≤ D*(2^ε)^n := by
+  obtain ⟨N,h⟩ := regular_exists hs
+  have hp' : 2 ≤ p := (label_prime (Subset.refl K) ⟨p,hp⟩).two_le
+  let f (k : ℕ) (a : ℝ) := (2:ℝ)^k * (node j p).real (Icc a (a + ((2:ℝ)^k)⁻¹))
+  have hh (k : ℕ) (a : ℝ) : f k a ≤ (2:ℝ)^k * (node j p).real univ :=
+    mul_le_mul_of_nonneg_left (measureReal_mono (subset_univ _)) (by positivity)
+  have ht : ∀ᶠ k : ℕ in atTop, ∀ a : ℝ, f k a ≤ 4 * ((2:ℝ)^k)^ε := by
+    have hu := tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ) < 2)
+    filter_upwards [hu.eventually (eventually_R he),
+      (tendsto_inv_atTop_nhdsGT_zero.comp hu).eventually
+        (h.all_intervals hs (by norm_num : (1:ℝ) < 2) hp' j)] with k hR hb a
+    have hd : 0 < (2:ℝ)^k := by positivity
+    have hm := hb a (a + ((2:ℝ)^k)⁻¹) (le_add_of_nonneg_right (by positivity))
+      (by simp)
+    rw [add_sub_cancel_left, gauge, inv_inv] at hm
+    refine (mul_le_mul_of_nonneg_left hm hd.le).trans ?_
+    rw [mul_left_comm ((2:ℝ)^k), ← mul_assoc ((2:ℝ)^k), mul_inv_cancel₀ hd.ne', one_mul]
+    rw [show (2:ℝ)^2 = 4 by norm_num]
+    exact mul_le_mul_of_nonneg_left hR (by norm_num)
+  obtain ⟨C,hC,hb⟩ := fill_head (e := -ε) (D := 4) hh (by simpa only [neg_neg] using ht)
+  rw [neg_neg] at hb
+  apply fourier_average (one_lt_rpow (by norm_num) he) hC
+  intro k a b hab
+  rw [show b = a + ((2:ℝ)^k)⁻¹ by linarith]
+  exact hb k a
+
+theorem section_cube (hs : SchoenfeldInput) {j p : ℕ} (hp : p ∈ labels K j) :
+    Integrable (fun ξ => transform (node j p) ξ ^ 3) := by
+  have hd := decay_of_input hs (Or.inr ⟨j,p,hp,rfl⟩) (α := 1/40) (by norm_num) (by norm_num)
+  rw [← node_exact_of_input hs hp] at hd
+  obtain ⟨D,_,hb⟩ := section_average hs hp (ε := 1/80) (by norm_num)
+  exact hd.integrable_cube (by norm_num) (by norm_num) hb
+
+/-- Use inversion on a compact section for three summands. Each further
+summand translates the interval by a fixed point of that section. -/
 theorem intervals_of_input (hs : SchoenfeldInput) {S : Set ℝ} (h : Admissible S)
-    {n : ℕ} (hn : 38 ≤ n) : ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S n := by
-  have ht : (38:ℝ) ≤ n := by exact_mod_cast hn
-  exact interval_of_section_decay hs h (α := 2/75) (by linarith) fun j p hp _ =>
-    decay_of_input hs (Or.inr ⟨j,p,hp,rfl⟩) (by norm_num) (by norm_num)
+    {n : ℕ} (hn : 3 ≤ n) : ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S n := by
+  obtain ⟨j,p,hp,hsub⟩ := compact_part h
+  induction n, hn using Nat.le_induction with
+  | base =>
+    have hc : IsCompact (prefixSet j p) := compact_cylinder j hp.1
+    have hm : 0 < node j p univ := by
+      rw [node_exact_of_input hs hp, Measure.restrict_apply_univ]
+      exact (exact_prefix_of_input hs hp).1.1
+    have ha : ∀ᵐ x ∂node j p, x ∈ prefixSet j p := by
+      rw [node_exact_of_input hs hp]
+      exact ae_restrict_mem hc.measurableSet
+    obtain ⟨ν,hν,hpos,hcar,ht⟩ := exists_convolution hc ha hm 3
+    have hi : Integrable (transform ν) := by
+      rw [funext ht]
+      exact section_cube hs hp
+    obtain ⟨a,b,hab,hi'⟩ :=
+      interval_of_integrable_transform (compact_sums hc 3).isClosed hcar hpos hi
+    exact ⟨a,b,hab,hi'.trans (sums_subset hsub 3)⟩
+  | succ n _ ih =>
+    obtain ⟨x,hx⟩ := hp.2
+    obtain ⟨a,b,hab,hi⟩ := ih
+    refine ⟨a+x,b+x,add_lt_add_left hab x,fun y hy => ?_⟩
+    rw [sums]
+    exact Set.mem_add.mpr ⟨y-x,hi ⟨by linarith [hy.1],by linarith [hy.2]⟩,x,hsub hx,
+      sub_add_cancel y x⟩
 
 end MillsMeasure

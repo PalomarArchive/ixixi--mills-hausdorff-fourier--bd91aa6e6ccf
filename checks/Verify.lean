@@ -319,8 +319,18 @@ import MillsMeasure
 #print axioms MillsMeasure.decay_of_input
 #check MillsMeasure.dimension_of_input
 #print axioms MillsMeasure.dimension_of_input
+#check MillsMeasure.section_average
+#print axioms MillsMeasure.section_average
+#check MillsMeasure.section_cube
+#print axioms MillsMeasure.section_cube
 #check MillsMeasure.intervals_of_input
 #print axioms MillsMeasure.intervals_of_input
+
+-- FourierAverage
+#check MillsMeasure.fourier_average
+#print axioms MillsMeasure.fourier_average
+#check MillsMeasure.Decay.integrable_cube
+#print axioms MillsMeasure.Decay.integrable_cube
 
 -- FourierStages
 #check MillsMeasure.transform_limit_of_input
@@ -563,10 +573,6 @@ import MillsMeasure
 #print axioms MillsMeasure.fourier_dimension
 #check MillsMeasure.sumset_interval
 #print axioms MillsMeasure.sumset_interval
-#check MillsMeasure.sumset_38
-#print axioms MillsMeasure.sumset_38
-#check MillsMeasure.sumset_39
-#print axioms MillsMeasure.sumset_39
 
 -- Majorant
 #check MillsMeasure.labels_finite
@@ -947,16 +953,8 @@ import MillsMeasure
 #print axioms MillsMeasure.Decay.integrable_pow
 #check MillsMeasure.interval_of_decay
 #print axioms MillsMeasure.interval_of_decay
-#check MillsMeasure.interval_39
-#print axioms MillsMeasure.interval_39
-#check MillsMeasure.interval_38
-#print axioms MillsMeasure.interval_38
-#check MillsMeasure.threshold_38
-#print axioms MillsMeasure.threshold_38
 #check MillsMeasure.section_interval
 #print axioms MillsMeasure.section_interval
-#check MillsMeasure.section_interval_38
-#print axioms MillsMeasure.section_interval_38
 
 -- Threshold
 #check MillsMeasure.block_neg
@@ -1079,3 +1077,10 @@ import MillsMeasure
 #print axioms MillsMeasure.test_jumps
 #check MillsMeasure.test_window
 #print axioms MillsMeasure.test_window
+
+-- Require the sharpest stated range, including the case of exactly three
+-- summands in the set itself.
+example {S : Set ℝ} (h : MillsMeasure.Admissible S) :
+    ∃ a b : ℝ, a < b ∧ ∀ x ∈ Set.Ioo a b, ∃ y : Fin 3 → ℝ,
+      (∀ i, y i ∈ S) ∧ ∑ i, y i = x :=
+  (MillsMeasure.corollary_1_3 h).2 3 le_rfl

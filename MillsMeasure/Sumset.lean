@@ -66,18 +66,6 @@ theorem interval_of_decay {α : ℝ} {n : ℕ} (hS : IsCompact S) (hs : ∀ᵐ x
   rw [funext htν]
   exact h.integrable_pow hn
 
-theorem interval_39 (hS : IsCompact S) (hs : ∀ᵐ x ∂μ, x ∈ S)
-    (hp : 0 < μ univ) (h : Decay μ (1/38)) :
-    ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S 39 :=
-  interval_of_decay hS hs hp h (by norm_num)
-
-theorem interval_38 (hS : IsCompact S) (hs : ∀ᵐ x ∂μ, x ∈ S)
-    (hp : 0 < μ univ) (h : Decay μ (2/75)) :
-    ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S 38 :=
-  interval_of_decay hS hs hp h (by norm_num)
-
-theorem threshold_38 : (1 / 38 : ℝ) * 38 = 1 := by norm_num
-
 /-- Decay must hold for this particular restriction. -/
 theorem section_interval {α : ℝ} {k : ℕ} (n : ℕ) {p : ℕ} (hp : 0 < p)
     (hm : 0 < hausdorff (K ∩ cylinder (exponent n) p))
@@ -89,12 +77,5 @@ theorem section_interval {α : ℝ} {k : ℕ} (n : ℕ) {p : ℕ} (hp : 0 < p)
     ⟨by rwa [Measure.restrict_apply_univ]⟩
   exact interval_of_decay hc (ae_restrict_mem hc.measurableSet)
     (by rwa [Measure.restrict_apply_univ]) hd hk
-
-theorem section_interval_38 (n : ℕ) {p : ℕ} (hp : 0 < p)
-    (hm : 0 < hausdorff (K ∩ cylinder (exponent n) p))
-    (hf : hausdorff (K ∩ cylinder (exponent n) p) < ∞)
-    (hd : Decay (hausdorff.restrict (K ∩ cylinder (exponent n) p)) (2/75)) :
-    ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums (K ∩ cylinder (exponent n) p) 38 :=
-  section_interval n hp hm hf hd (by norm_num)
 
 end MillsMeasure

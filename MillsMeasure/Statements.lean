@@ -89,7 +89,7 @@ theorem sum_representation {n : ℕ} {S : Set ℝ} {x : ℝ} (hx : x ∈ sums S 
 
 /-- Corollary 1.3. The open intervals lie in the actual sums. -/
 theorem corollary_1_3 {S : Set ℝ} (h : Admissible S) :
-    2/37 ≤ fourierDimension S ∧ ∀ n : ℕ, 38 ≤ n →
+    2/37 ≤ fourierDimension S ∧ ∀ n : ℕ, 3 ≤ n →
       ∃ a b : ℝ, a < b ∧ ∀ x ∈ Ioo a b, ∃ y : Fin n → ℝ,
         (∀ i, y i ∈ S) ∧ ∑ i, y i = x := by
   refine ⟨fourier_dimension h,fun n hn => ?_⟩

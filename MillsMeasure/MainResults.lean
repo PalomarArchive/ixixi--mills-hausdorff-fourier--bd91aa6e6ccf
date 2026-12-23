@@ -57,16 +57,8 @@ theorem fourier_dimension {S : Set ℝ} (h : Admissible S) :
     2/37 ≤ fourierDimension S :=
   dimension_of_input schoenfeld h
 
-theorem sumset_interval {S : Set ℝ} (h : Admissible S) {n : ℕ} (hn : 38 ≤ n) :
+theorem sumset_interval {S : Set ℝ} (h : Admissible S) {n : ℕ} (hn : 3 ≤ n) :
     ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S n :=
   intervals_of_input schoenfeld h hn
-
-theorem sumset_38 {S : Set ℝ} (h : Admissible S) :
-    ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S 38 :=
-  sumset_interval h le_rfl
-
-theorem sumset_39 {S : Set ℝ} (h : Admissible S) :
-    ∃ a b : ℝ, a < b ∧ Ioo a b ⊆ sums S 39 :=
-  sumset_interval h (by decide)
 
 end MillsMeasure
