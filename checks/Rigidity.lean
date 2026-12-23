@@ -56,3 +56,5 @@ import MillsMeasure.Rigidity
 #print axioms MillsMeasure.product_gt_one
 #check MillsMeasure.integer_parents
 #print axioms MillsMeasure.integer_parents
+#check MillsMeasure.selfMaps_gt_one
+#print axioms MillsMeasure.selfMaps_gt_one

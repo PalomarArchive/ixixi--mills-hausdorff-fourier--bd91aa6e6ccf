@@ -2,6 +2,7 @@ import MillsMeasure.MainResults
 import MillsMeasure.Variance
 import MillsMeasure.SpectralParents
 import MillsRigidity.Extension
+import MillsRigidity.Cases
 
 /-! An application of the endpoint estimate to the analytic rigidity
 theorem, in the toolchain that already includes the arithmetic input. -/
@@ -37,6 +38,14 @@ theorem product_gt_one {ι : Type*} [Fintype ι]
         ∀ x ∈ Box 1, F x = (x i) ^ (c i ^ k) :=
   productClassification hc hd
     (fun i => Classical.choice (primeTree_gt_one (hc i))) hF
+
+/-- Analytic self-maps for every real base above one. -/
+theorem selfMaps_gt_one {c : ℝ} (hc : 1 < c) {f : ℝ → ℝ}
+    (hf : AnalyticOnNhd ℝ f (Ioi 1)) :
+    MapsTo f (MillsRigidity.W c) (MillsRigidity.W c) ↔
+      (∃ a ∈ MillsRigidity.W c, ∀ x : ℝ, 1 < x → f x = a) ∨
+      ∃ k : ℕ, ∀ x : ℝ, 1 < x → f x = x ^ (c^k) :=
+  MillsRigidity.selfMaps hc (Classical.choice (primeTree_gt_one hc)) hf
 
 theorem product_gt_two {ι : Type*} [Fintype ι]
     {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
