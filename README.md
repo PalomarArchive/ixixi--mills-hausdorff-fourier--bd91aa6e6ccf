@@ -2,7 +2,7 @@
 
 [Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-Lean 4 proofs of the main results in *An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers*, Yuri Odagiri, preprint, 23 December 2026.
+Lean 4 proofs of the main results in *An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers*, Yuri Odagiri, preprint, 24 December 2026.
 
 Let $K$ consist of the reciprocals of the real numbers $A>1$ for which $\lfloor A^{3^j}\rfloor$ is prime for every integer $j\ge 1$. A section fixes a finite initial sequence of these primes. It suffices to fix the last one, since taking the integer cube root recovers its predecessor. Throughout, $S$ denotes $K$ or any nonempty section. In Lean this condition is `MillsMeasure.Admissible S`, and the index $n$ represents $j=n+1$.
 
