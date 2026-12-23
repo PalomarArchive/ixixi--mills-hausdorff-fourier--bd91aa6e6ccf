@@ -53,6 +53,22 @@ Both the gauge and Fourier proofs in Lean use this bound. The paper also gives a
 - [MillsRigidity](https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da) supplies the sieve bound `MillsRigidity.primeDiameter`.
 - [MillsUncond](https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5) supplies `MillsUncond.mills_exists'` for nonemptiness via [Sidon](https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6).
 
+## Companion to the analytic rigidity paper
+
+The [revised classification](https://github.com/ixixi/mills-analytic-rigidity/blob/main/paper/revised.pdf) uses the same arithmetic dependencies as this project. The following modules are independent of the Fourier and gauge theorems.
+
+* [PrimeBranching](MillsMeasure/PrimeBranching.lean) and [Rigidity](MillsMeasure/Rigidity.lean) prove `MillsMeasure.product_gt_two` for all real input bases strictly above two and every output base above one, with no further assumptions.
+* [Prune](MillsMeasure/Prune.lean) proves the weighted pruning theorem for every base $c>1$. For any $0<s<1$, it suffices that the sum of $p^{-s}$ over poor parents be finite. In particular, any fixed power saving on the dyadic count suffices.
+* [Variance](MillsMeasure/Variance.lean) and [PoorCount](MillsMeasure/PoorCount.lean) bound the number of poor parents in $[Y,2Y)$ by $O_c(Y^{2-c}(\log Y)^2)$ for $1<c\le 2$ from a relative mean square. For the full range $c_i>1$, `MillsMeasure.product_of_selberg` takes exactly the implication in [Cully-Hugill and Dudek, Theorem 1](https://arxiv.org/pdf/2206.00433v2). The proof supplies its premise via `riemannHypothesis`. The cited mean-value theorem itself is external to the development.
+
+The following checks inspect 15 declarations, including the types of the external input and the resulting classification.
+
+```bash
+lake build MillsMeasure.Rigidity MillsMeasure.PoorCount
+lake env lean -DwarningAsError=true checks/Rigidity.lean
+lake env lean -DwarningAsError=true checks/PoorCount.lean
+```
+
 ## Reproduce
 
 Use Git and elan from the repository root. [lean-toolchain](lean-toolchain) selects Lean 4.35.0. Keep the revisions in [lake-manifest.json](lake-manifest.json). Allow time and memory for the first build, including the two analytic number theory dependencies.
