@@ -33,7 +33,7 @@ Let $K$ consist of the reciprocals of numbers $A>1$ for which $\fl{A^{3^j}}$ is 
  h(r)=r\sqrt L\exp\!\left(\frac{(\log L)^2}{2\log 3}\right),
  \quad L=\log(1/r),\quad 0<r\le e^{-1}.
 \]
-The total gauge cost of the level intervals converges to $\HH(S)$ with constant one. The Fourier transform of $\HH\restr S$ decays at every order below $1/37$, giving Fourier dimension at least $2/37$. For this decay we use a square-root error estimate for the Chebyshev function and a weighted exponential sum bound uniform in the level. Combining the decay with a mean square estimate on a compact section, we show that the sum of $n$ copies of $S$ contains a nonempty open interval for every integer $n\ge3$. We formalize the main theorems, the exponential sum bound and the corollary in Lean~4.
+The total gauge cost of the level intervals converges to $\HH(S)$ with constant one. The Fourier transform of $\HH\restr S$ decays at every order below $1/37$, giving Fourier dimension at least $2/37$. For this decay we use a square-root error estimate for the Chebyshev function. We also prove a uniform power saving in von Mangoldt sums with reciprocal-power phases and complex weights of total variation $O(P^{1/3})$ on $[P,2P)$. Combining the decay with a mean square estimate on a compact section, we show that the sum of $n$ copies of $S$ contains a nonempty open interval for every integer $n\ge3$. We formalize the main theorems, the exponential sum bound and the corollary in Lean~4.
 \end{abstract}
 
 \section{Results and arithmetic inputs}
@@ -105,6 +105,8 @@ Saito \cite[p.~134]{S25} asks whether $W_3\cap[p^{1/3},(p+1)^{1/3})$ has dimensi
 In any nonempty section in the original variable, follow a path to its $j$th prime $q_j$. Apply the construction with $q=q_j$. The map $B\mapsto B^{1/3^{j-1}}$ is bi-Lipschitz on the resulting set and sends it into the prescribed section, since $q_j$ determines all earlier primes. Letting $j\to\infty$ and then $d\downarrow0$ gives dimension one. By Lemma~\ref{short}, every sufficiently large first prime starts an infinite path.
 
 We refine this dimension statement by identifying an exact gauge and proving Fourier decay for the associated Hausdorff measure. For a parent labelled $p$, its children occupy a proportion asymptotic to $1/(3\log p)$ of its length. The identity $R(3L)=3LR(L)$ compensates for this loss at $L=\log p$. A bound with leading constant one on arbitrary short intervals identifies the limiting measure exactly. Comparison up to constant factors would not transfer the stated rate of Fourier decay.
+
+The Fourier argument leads to an exponential sum with a moving exponent. At level $j$ the phase is a multiple of $(n+v)^{-1/m}$ with $m=3^j$. The parent test changes only at cubes. Proposition~\ref{prime} controls the weight through the sum of the sizes of its jumps. It allows weights that change at every integer and all real $m$ from $1$ to $C\log(2P)$.
 
 \paragraph{Arithmetic inputs.}
 The proof of Theorem~\ref{exact} in Sections~2--3 uses the short-interval prime number theorem of Guth and Maynard \cite[Corollary 1.3]{GM} and an elementary sieve. The only direct use of \eqref{endpoint} in Sections~2--5 is the low-frequency estimate in Section~5. The Lean proofs use the stronger Chebyshev estimate for both the gauge and Fourier decay.
@@ -274,23 +276,30 @@ For a nonempty section $S$ ending in the label $p$ let $U=\{A\in W_3:A^{-1}\in S
 \]
 Indeed $1<A\le p+1$ on $U$. Inversion is $1$-Lipschitz on $U$ and $(p+1)^2$-Lipschitz on $S$. For $c\ge1$ and $cr\le e^{-1}$, monotonicity of $R$ on $[1,\infty)$ gives $h(cr)\le c h(r)$. Intersecting covers with the domain before applying either map proves the inequalities. Since $h(r)=o(r^s)$ for $0<s<1$, positivity also gives $\dim_H U=\dim_H S=1$.
 
-\section{An exponential sum with piecewise constant weights}
+\section{An exponential sum with a variation bound}
 In Section~5 we estimate the Fourier transform of $\nu_S$ by taking differences of successive approximations in \eqref{approx}. For $m=3^j$ and $t=x^{-m}$, the parent label $\fl{t^{1/3}}$ changes only at cubes. On $[P,2P)$ the indicator of the allowed parents therefore changes $O(P^{1/3})$ times. Writing $t=n+v$ gives the phase $-\xi(n+v)^{-1/m}$, which we treat below for either sign of $\xi$.
 
-This section is independent of \eqref{endpoint}. Write $\Lambda$ for the von Mangoldt function. Factors $P^{o(1)}$ below allow $O_\epsilon(P^\epsilon)$ for every $\epsilon>0$, uniformly for fixed bounds on the constants in the hypotheses.
+This section is independent of \eqref{endpoint}. Write $\Lambda$ for the von Mangoldt function. Factors $P^{o(1)}$ below allow $O_\epsilon(P^\epsilon)$ for every $\epsilon>0$, with constants depending only on $C$ and $\epsilon$. The dependence on the variation parameter $L$ is explicit.
 
 \begin{proposition}\label{prime}
-Fix $C>0$. Let $P,m,\xi,v$ be real with $P$ large, $9\le m\le C\log P$ and $0\le v\le1$. Put
+Fix $C,\epsilon>0$. Let $P$ be sufficiently large in terms of $C,\epsilon$, and let $m,\xi,v$ be real with $1\le m\le C\log(2P)$ and $0\le v\le1$. Put
 \[
  f(t)=\xi(t+v)^{-1/m},\quad F=\frac{|\xi|}{m}P^{-1/m},\quad
  \delta=\frac1{36}.
 \]
-Let $w$ be complex valued on the integers in $[P,2P)$ with $|w|\le1$. Suppose at most $CP^{1/3}$ adjacent pairs have different weights. In particular this holds for samples of a function constant on each of at most $CP^{1/3}$ consecutive intervals. If $P^{1/2-\delta}\le F\le P^{1+\delta}$, then
+Suppose $P^{1/2-\delta}\le F\le P^{1+\delta}$. Let $w$ be complex valued on the integers in $[P,2P)$ with $|w|\le1$. For any $L\ge1$ such that
+\[
+ 1+\Var_P(w)\le LP^{1/3},\qquad
+ \Var_P(w)=\sum_{P\le n<2P-1}|w(n+1)-w(n)|,
+\]
+and every subinterval $J\subseteq[P,2P)$, we have
 \begin{equation}\label{fd2}
- \sum_{P\le n<2P}\Lambda(n) w(n)\ee(f(n))\ll P^{1-\delta+o(1)} .
+ \left|\sum_{n\in J\cap\mathbb Z}\Lambda(n)w(n)\ee(f(n))\right|
+ \le LP^{1-\delta+\epsilon}.
 \end{equation}
-The same bound holds on any subinterval. More precisely, for every $\epsilon>0$ and $P$ sufficiently large in terms of $C,\epsilon$, the modulus is at most $(5+2C)P^{1-\delta+\epsilon}$.
 \end{proposition}
+
+In particular, if at most $CP^{1/3}$ adjacent pairs differ, take $L=1+2C$. The threshold for $P$ is independent of $L$, the endpoints of $J$ and the sign of $\xi$.
 
 \paragraph{Derivative estimates.}
 If $g'$ is monotone in one band $[k+\eta,k+1-\eta]$ with $k\in\mathbb Z$ and $0<\eta<1/2$, then $\sum\ee(g(n))\ll1/\eta$ over the interval. Indeed the successive differences lie monotonically in the same band. Telescope the differences of $\ee(g(n))$ against $(\ee(g(n+1)-g(n))-1)^{-1}$. The latter has supremum and total variation $O(1/\eta)$ by the cotangent formula. On an interval of length $O(M)$, if $|g'|\ll D/M$ and $|g''|\asymp D/M^2$ with continuous second derivative, then
@@ -300,6 +309,8 @@ If $g'$ is monotone in one band $[k+\eta,k+1-\eta]$ with $k\in\mathbb Z$ and $0<
 For $D<1$ count trivially. Otherwise the parts within $\eta=\sqrt D/(4M)$ of integral derivative form $O(1+D/M)$ intervals of length $O(\eta M^2/D)$ each. Count the integers there and use the band bound elsewhere. This gives \eqref{second}, including truncated intervals.
 
 \begin{proof}[Proof of Proposition~\ref{prime}]
+Restrict $w$ to $J$ and extend it by zero. The two end jumps add at most $2$ to its variation. For each positive integer $d$, the sequence $n\mapsto w(dn)$ therefore has total variation at most $3LP^{1/3}$ by the triangle inequality.
+
 Put $U=P^{1/5}$ and use subscripts $-$ and $+$ for restrictions to arguments at most $U$ and larger than $U$, respectively. Vaughan's identity for Dirichlet convolution gives
 \[
  \Lambda=\Lambda_-+(\mu_{\rm M})_-*\log
@@ -309,11 +320,13 @@ Put $U=P^{1/5}$ and use subscripts $-$ and $+$ for restrictions to arguments at 
 This follows by expanding $\log=\Lambda*\mathbf1$ and using $\mu_{\rm M}*\mathbf1$ as the identity. The first term vanishes in our range. Fixed powers of divisor counts and logarithms cost $P^{o(1)}$ here. Indeed for each $\epsilon>0$, $a+1\le p^{a\epsilon}$ for all sufficiently large primes, and each remaining prime costs a bounded factor.
 
 \emph{Type I.}
-In the next two terms fix the short factor $d\le U^2$ and write $M=P/d\ge P^{3/5}$. Partial summation removes any logarithm on the long factor, since restricting to a subinterval adds at most two cuts. For $g(x)=f(dx)$ one has $|g'|\asymp F/M$ and $|g''|\asymp F/M^2$. If $\sup |g'|<1/2$, the first derivative bound on each piece gives $O(P^{1/3}M/F)$. Otherwise $F/M\gg1$. Remove points with derivative within $\eta=P^{-\delta}$ of an integer. There are $O(F/M)$ exceptional intervals, each of length $O(\eta M^2/F)$, containing $O(M\eta+F/M)$ integers altogether. The remaining band intervals are further cut by the boundaries of $w$, so their contribution is
+In the next two terms fix the short factor $d\le U^2$ and write $M=P/d\ge P^{3/5}$. It suffices to estimate the sum on arbitrary subintervals of the long factor, since partial summation then removes any logarithm at cost $O(\log P)$. For $g(x)=f(dx)$ one has $|g'|\asymp F/M$ and $|g''|\asymp F/M^2$. If $\sup |g'|<1/2$, the first derivative bound gives $O(M/F)$ on every subinterval. Partial summation against $w(dn)$ gives $O(LP^{1/3}M/F)$.
+
+Otherwise $F/M\gg1$. Remove points with derivative within $\eta=P^{-\delta}$ of an integer. There are $O(F/M)$ exceptional intervals, each of length $O(\eta M^2/F)$, containing $O(M\eta+F/M)$ integers altogether. On each remaining band $I$ the unweighted partial sums are $O(1/\eta)$. Partial summation costs a factor at most one plus the variation of $w(dn)$ inside $I$. The bands are disjoint, so their combined contribution is
 \[
- \ll (P^{1/3}+F/M)/\eta .
+ \ll (F/M+LP^{1/3})/\eta .
 \]
-Each estimate is $O(MP^{-\delta})$. For instance $F P^{\delta}/M^2\le P^{1+2\delta-6/5}$. Summing over $d$ proves the desired bound for these terms.
+Each estimate is $O(LMP^{-\delta})$. For instance $FP^{\delta}/M^2\le P^{1+2\delta-6/5}$. Summing over $d$ gives the required bound up to factors $P^{o(1)}$.
 
 \emph{Type II.}
 Split the last term into dyadic rectangles and interchange the variables if necessary. After absorbing $P^{o(1)}$ the sums have the form
@@ -321,7 +334,7 @@ Split the last term into dyadic rectangles and interchange the variables if nece
  \sum_{d\asymp M,\ n\asymp N}a_db_n w(dn)\ee(f(dn)),\qquad
  |a_d|,|b_n|\le1,\quad P^{1/5}\ll M\ll\sqrt P,\quad MN\asymp P .
 \]
-Extend $w$ by zero, including outside any requested subinterval. Partition the long variable into consecutive blocks of $H$ integers, allowing a shorter final block. Take
+Partition the long variable into consecutive blocks of $H$ integers, allowing a shorter final block. Take
 \[
  H=\left\lfloor\min\left(NP^{-1/3-\delta},\,NM^2P^{-4\delta}/F\right)\right\rfloor,
  \qquad T=FH/N .
@@ -332,7 +345,7 @@ Then
 \end{equation}
 The candidates for $H$ are at least constant multiples of $P^{1/6-\delta}$ and $P^{1/5-5\delta}$, respectively. Both exponents exceed $2\delta$, so rounding costs at most a constant factor. The candidates for $T$ before rounding are at least constant multiples of $P^{1/6-2\delta}=P^{4\delta}$ and $P^{2/5-4\delta}$.
 
-For each $d$ freeze $w(dn)$ at the first integer of each block $I$. Only $O(P^{1/3})$ blocks per $d$ meet a boundary, so the total error is $O(MP^{1/3}H)=O(P^{1-\delta})$. Cauchy--Schwarz in $(d,I)$ bounds the squared frozen sum by
+For each $d$ freeze $w(dn)$ at the first integer of each block $I$. The error on $I$ is bounded by $H$ times the variation of $w(dn)$ within the block. Summing first over disjoint blocks and then over $d$ gives a total error $O(LMP^{1/3}H)=O(LP^{1-\delta})$. Cauchy--Schwarz in $(d,I)$ bounds the squared frozen sum by
 \begin{equation}\label{cs}
  \ll\frac{MN}{H}\sum_I\sum_{d\asymp M}
  \left|\sum_{n\in I} b_n\ee(f(dn))\right|^2.
@@ -351,7 +364,7 @@ $|G^{(k)}(d)|\asymp D_h/M^k$ with $D_h=Th/(mH)$. In particular the extra factor 
  \ll \frac1H+\frac{\sqrt{T/m}}M+\sqrt{m/T}
  \ll P^{-2\delta+o(1)}.
 \]
-Taking square roots and summing the $O((\log P)^2)$ dyadic rectangles gives \eqref{fd2}. Applying the estimate with loss $\epsilon/2$ and absorbing its constant into $P^{\epsilon/2}$ gives the stated explicit form for large $P$.
+Taking square roots and summing the $O((\log P)^2)$ dyadic rectangles gives $O_{C,\epsilon}(LP^{1-\delta+\epsilon/2})$ including the freezing error and the Type I terms. Absorbing the constant into $P^{\epsilon/2}$ proves \eqref{fd2}.
 \end{proof}
 
 
@@ -385,7 +398,7 @@ Integration by parts on the full block gives
 \]
 
 \emph{Middle frequencies, $P^{1/2-\delta}<F\le P^{1+\delta}$.}
-Write $t=n+v$, $0\le v<1$. For fixed $v$ replace the prime weight by $\Lambda(n)$. The unweighted absolute error is $O(\sqrt P(\log P)^2)$, since each higher prime power has base at most $\sqrt{2P}$ and there are $O(\log P)$ possible exponents. The shifted weight $w(n+v)$ has the required number of pieces. Apply Proposition~\ref{prime} with $-\xi$, use partial summation for $a(n+v)$, and integrate over $v$. This costs $O(P^{-1/m-\delta+o(1)})$. For the constant term the derivative of the phase is monotone of magnitude $\asymp F/P$. Integration by parts on every piece costs $O(P^{1/3-1/m+o(1)}/F)$ in total, which suffices.
+Write $t=n+v$, $0\le v<1$. For fixed $v$ replace the prime weight by $\Lambda(n)$. The unweighted absolute error is $O(\sqrt P(\log P)^2)$, since each higher prime power has base at most $\sqrt{2P}$ and there are $O(\log P)$ possible exponents. The shifted indicator $w(n+v)$ changes only across cubes, so $\Var_P(w(\cdot+v))\ll P^{1/3}$ uniformly in $v$. Apply Proposition~\ref{prime} with $-\xi$, use partial summation for $a(n+v)$, and integrate over $v$. This costs $O(P^{-1/m-\delta+o(1)})$. For the constant term the derivative of the phase is monotone of magnitude $\asymp F/P$. Integration by parts on every piece costs $O(P^{1/3-1/m+o(1)}/F)$ in total, which suffices.
 
 \emph{High frequencies and small blocks.}
 For either stage, cut the block at every integer in $t$. On each active subinterval in the original variable $x$, its density is nonincreasing and bounded by $R(\log(2P))$. Indeed the argument of $R$ lies between $\log 2$ and $\log(2P)$, and $\Phi'$ is positive there since $\log 2>1/\sqrt3$. Integration by parts against $\ee(-\xi x)$ costs at most $2R(\log(2P))/|\xi|$ on each such interval. Hence for $\xi\ne0$,
@@ -449,7 +462,7 @@ Hence $f$ is a density of the nonzero positive measure $\mu^{*3}$. It is positiv
 
 \section{Formal verification}\label{lean}
 \setlength{\emergencystretch}{2em}
-The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/f4fa3763e9e68cbff37b5c2b8f8bc8a1cfdd5ace}{Lean sources and verification commands} use Lean 4.35.0 and mathlib at revision \code{56a00585}. In the namespace \code{MillsMeasure}, index $n=0$ means $j=1$. The predicate \code{Admissible} selects $K$ and all nonempty sections. The final declarations have no hypothesis of RH or of \eqref{endpoint}.
+The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/37c132be6598df0903dce6de47453ccbf45778e0}{Lean sources and verification commands} use Lean 4.35.0 and mathlib at revision \code{56a00585}. In the namespace \code{MillsMeasure}, index $n=0$ means $j=1$. The predicate \code{Admissible} selects $K$ and all nonempty sections. The final declarations have no hypothesis of RH or of \eqref{endpoint}.
 
 \paragraph{Arithmetic.}
 The theorem \code{schoenfeld} combines the two upstream theorems cited in Section~1, using $73.2=366/5$ for the threshold. For real endpoints $366/5\le X\le Y$, the lemmas \code{theta\_interval} and \code{prime\_count\_bounds} estimate the weighted and unweighted counts on $(X,Y]$. These estimates replace \cite[Corollary 1.3]{GM} in the gauge proof. We did not formalize the Guth--Maynard theorem. We use \href{https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5}{\code{MillsUncond.mills\_exists'}} for nonemptiness and \href{https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da}{\code{MillsRigidity.primeDiameter}} for the sieve estimate at large diameters.
@@ -458,11 +471,11 @@ The theorem \code{schoenfeld} combines the two upstream theorems cited in Sectio
 The statement \code{theorem\_1\_1} uses \code{Measure.mkMetric} with the constant extension of $h$. The formal construction takes simultaneous weak limits of finite atomic measures along a common ultrafilter. The descendant mass limits ensure consistency. For the sharp bound, an interval meeting just one child passes its entire mass to that child. A positive mass cannot persist down a single branch. At a split, \code{Regular.two\_hits} controls the mass at each scale. The theorems \code{exact\_prefix} and \code{exact\_gauge} identify the restricted measures. Weak convergence in Theorem~\ref{exact} holds along the full sequence. In the original variable, \code{original\_section} gives positivity and finiteness. The two inequalities follow from \code{compare\_original} and \code{paperMeasure\_eq}.
 
 \paragraph{Fourier analysis.}
-The independent estimate \code{proposition\_4\_1} counts changes of sampled weights and allows either sign of $\xi$. For \code{theorem\_1\_2}, the formal proof rewrites \eqref{diff} on the shifted integer grid and bounds the centered sums before integrating in the shift. It concludes with the integral of $\exp(-2\pi i x\xi)$ against the restricted gauge measure.
+The estimate \code{proposition\_4\_1} uses the variation on adjacent pairs within the original interval. The proof applies \code{real\_mangoldt} after truncation and handles negative frequencies by conjugation. The specialization \code{few\_changes} applies to the parent indicators. For \code{theorem\_1\_2}, the formal proof rewrites \eqref{diff} on the shifted integer grid and bounds the centered sums before integrating in the shift. It concludes with the integral of $\exp(-2\pi i x\xi)$ against the restricted gauge measure.
 
 For Corollary~\ref{sums}, \code{fourier\_average} bounds the integral of the squared modulus over $[-2^k,2^k]$. The lemma \code{section\_cube} takes $\epsilon=1/80$ and $\alpha=1/40$. The statement \code{corollary\_1\_3} uses probability measures with topological support in $S$ to define Fourier dimension. For each $n\ge3$ it gives an open interval and represents each point in it by a sum indexed by \code{Fin n} with all summands in $S$.
 
-For the results of this paper we built the root module and checked the types and axiom dependencies of 459 public theorems. The only axioms reported were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+For the results of this paper we built the root module and checked the types and axiom dependencies of 460 public theorems. The only axioms reported were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
 
 \paragraph{Acknowledgments and AI assistance.}
 We thank the authors of the Lean libraries cited above. Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed the manuscript from those notes, checked references and estimates, and wrote and tested the Lean proofs in the accompanying repository. During revision, Codex proposed and proved the three-summand conclusion of Corollary~\ref{sums}.
