@@ -71,7 +71,14 @@ Both the gauge and Fourier proofs in Lean use this bound. The paper also gives a
 
 ## Companion to the analytic rigidity paper
 
-The [revised classification](https://github.com/ixixi/mills-analytic-rigidity/blob/main/paper/revised.pdf) now has a direct proof for **all real input and output bases above one**. In [Rigidity](MillsMeasure/Rigidity.lean), `MillsMeasure.product_gt_one` takes only the base inequalities and real analyticity. The corollary `MillsMeasure.selfMaps_gt_one` gives exactly the constants in $W_c$ and the iterates of $x\mapsto x^c$. Its arithmetic input `primeTree_gt_one` uses the pinned proof of the Riemann hypothesis. The classification is independent of the Fourier and gauge theorems.
+For a real base $b>1$, let $W_b$ consist of the real numbers $x>1$ for which $\lfloor x^{b^n}\rfloor$ is prime for every integer $n\ge 1$.
+
+**[Analytic classification, Theorem 1.1](https://doi.org/10.5281/zenodo.25584571).** Let $I$ be a finite index set, $c_i>1$ for each $i\in I$, and $d>1$. Suppose $F$ is real analytic on the open box $U=(1,\infty)^I$. Then $F$ maps $\prod_{i\in I} W_{c_i}$ into $W_d$ if and only if one of the following holds.
+
+* $F$ is constant on $U$ with value in $W_d$.
+* For a single coordinate $i\in I$ and integers $s,k$ with $s\ge 1$, $s+k\ge 1$ and $d=c_i^s$, the formula $F(x)=x_i^{c_i^k}$ holds for every $x\in U$.
+
+[MillsCertificate.analytic_product](MillsReview/Challenge.lean) states this equivalence. Its [proof](MillsReview/Solution.lean) uses [MillsMeasure.product_gt_one](MillsMeasure/Rigidity.lean). For a self-map in one variable (`MillsMeasure.selfMaps_gt_one`), $d=c$ forces $s=1$ and $k\ge 0$ in the second case. Thus the nonconstant self-maps are precisely the iterates of $x\mapsto x^c$, including the identity. The arithmetic input `primeTree_gt_one` uses the pinned proof of the Riemann hypothesis. The classification is independent of the Fourier and gauge theorems.
 
 * [Prune](MillsMeasure/Prune.lean) proves the weighted pruning theorem. For $0<\sigma<1$ a finite sum of $p^{-\sigma}$ over poor prime parents suffices. In particular, any fixed power saving on their dyadic count suffices.
 * [FrequencyMean](MillsMeasure/FrequencyMean.lean) proves a mean-square bound on any interval of length three from the local and total coefficient masses. [ZeroLocal](MillsMeasure/ZeroLocal.lean) bounds zero multiplicities in a unit neighbourhood by a logarithm. [ZeroWeight](MillsMeasure/ZeroWeight.lean) sums the coefficients of the smoothed explicit formula.
