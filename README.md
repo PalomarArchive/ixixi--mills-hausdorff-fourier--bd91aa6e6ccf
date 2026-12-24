@@ -101,3 +101,7 @@ lake env lean checks/Verify.lean
 [Verify.lean](checks/Verify.lean) prints the types and axiom lists of 460 public theorems. The reference run reported only `propext`, `Classical.choice` and `Quot.sound` for every one. To replay the project declarations against their imports with the Lean kernel, run `LEAN_NUM_THREADS=1 lake env leanchecker -v MillsMeasure`.
 
 Yuri Odagiri supplied the research notes and directed the project. OpenAI Codex (GPT-6) developed and tested the Lean proofs in this repository. The build and axiom checks do not constitute independent peer review.
+
+## Publication and license
+
+The [paper](https://doi.org/10.5281/zenodo.25584558) and its TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code in this repository is licensed under [Apache-2.0](LICENSE). Dependencies retain their own licenses.

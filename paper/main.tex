@@ -22,8 +22,8 @@
 \DeclareMathOperator{\Var}{Var}
 \allowdisplaybreaks[1]
 \title{\bfseries An exact Hausdorff gauge and Fourier decay\\for reciprocals of Mills numbers}
-\author{YURI ODAGIRI}
-\date{Preprint \enspace$\cdot$\enspace 24 December 2026}
+\author{\href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}
+\date{Preprint \enspace$\cdot$\enspace 24 December 2026\\[2pt]\small \href{https://doi.org/10.5281/zenodo.25584558}{doi:10.5281/zenodo.25584558}\enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \begin{document}
 \maketitle
 \vspace{-1em}
@@ -465,10 +465,10 @@ Hence $f$ is a density of the nonzero positive measure $\mu^{*3}$. It is positiv
 
 \section{Formal verification}\label{lean}
 \setlength{\emergencystretch}{2em}
-The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/paper-20261224-rc1}{Lean sources and verification commands} use Lean 4.35.0 and mathlib at revision \code{56a00585}. In the namespace \code{MillsMeasure}, index $n=0$ means $j=1$. The predicate \code{Admissible} selects $K$ and all nonempty sections. \code{MillsReview/Challenge.lean} states the gauge mass and its level limit, Fourier decay and the interval assertion for every $n\ge3$ using only mathlib definitions. For the weak convergence and Fourier dimension conclusions see \code{theorem\_1\_1} and \code{corollary\_1\_3} in \code{Statements.lean}.
+The \href{https://github.com/ixixi/mills-hausdorff-fourier/tree/paper-20261224}{Lean sources and verification commands} use Lean 4.35.0 and mathlib at revision \code{56a00585}. In the namespace \code{MillsMeasure}, index $n=0$ means $j=1$. The predicate \code{Admissible} selects $K$ and all nonempty sections. \code{MillsReview/Challenge.lean} states the gauge mass and its level limit, Fourier decay and the interval assertion for every $n\ge3$ using only mathlib definitions. For the weak convergence and Fourier dimension conclusions see \code{theorem\_1\_1} and \code{corollary\_1\_3} in \code{Statements.lean}.
 
 \paragraph{Arithmetic.}
-The theorem \code{schoenfeld} combines the two upstream theorems cited in Section~1, using $73.2=366/5$ for the threshold. For real endpoints $366/5\le X\le Y$, the lemmas \code{theta\_interval} and \code{prime\_count\_bounds} estimate the weighted and unweighted counts on $(X,Y]$. The Lean gauge proof uses these estimates in place of \cite[Corollary 1.3]{GM}. We use \href{https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5}{\code{MillsUncond.mills\_exists'}} for nonemptiness and \href{https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da}{\code{MillsRigidity.primeDiameter}} for the sieve estimate at large diameters.
+The theorem \code{schoenfeld} combines the two upstream theorems cited in Section~1, using $73.2=366/5$ for the threshold. For real endpoints $366/5\le X\le Y$, the lemmas \code{theta\_interval} and \code{prime\_count\_bounds} estimate the weighted and unweighted counts on $(X,Y]$. The Lean gauge proof uses these estimates in place of \cite[Corollary 1.3]{GM}. We use \href{https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5}{\code{MillsUncond.mills\_exists'}} for nonemptiness and \href{https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da}{\code{MillsRigidity.primeDiameter}} for the sieve estimate at large diameters (see also \href{https://doi.org/10.5281/zenodo.25584571}{doi:10.5281/zenodo.25584571}).
 
 \paragraph{Exact measure.}
 The statement \code{theorem\_1\_1} uses \code{Measure.mkMetric} with the constant extension of $h$. The formal construction takes simultaneous weak limits of finite atomic measures along a common ultrafilter. The descendant mass limits ensure consistency. For the sharp bound, an interval meeting just one child passes its entire mass to that child. A positive mass cannot persist down a single branch. At a split, \code{Regular.two\_hits} controls the mass at each scale. The theorems \code{exact\_prefix} and \code{exact\_gauge} identify the restricted measures. Weak convergence in Theorem~\ref{exact} holds along the full sequence. In the original variable, \code{original\_section} gives positivity and finiteness. The two inequalities follow from \code{compare\_original} and \code{paperMeasure\_eq}.
