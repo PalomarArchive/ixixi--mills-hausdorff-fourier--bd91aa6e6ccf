@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: Prime-representing constants and the geometry of the reciprocal Mills set
+  description: The comparison includes the analytic classification for all real bases above one and
+    full Hausdorff dimension with a quantitative exception bound after prescribing a first prime.
+    It also covers the level costs for the reciprocal Mills set, decay at every order below 1/37,
+    and intervals in sums of at least three copies.
+  authors:
+  - Yuri Odagiri
+  responsible_maintainers:
+  - Yuri Odagiri
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CA
+  - math.MG
+  msc2020:
+  - 11N05
+  - 28A80
+  - 42A38
+  - 26E05
+  - 11L07
+sources:
+- title: An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers
+  authors:
+  - YURI ODAGIRI
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25584558
+  relationship: formalizes
+  location: Gauge Theorem 1.1 on costs, Theorem 1.2 and sumset part of Corollary 1.3
+  note: Developed alongside the Lean proofs. This submission compares the indicated results from two
+    related papers.
+- title: Analytic rigidity and dimension of sets of prime-representing constants
+  authors:
+  - YURI ODAGIRI
+  type: paper
+  id: https://doi.org/10.5281/zenodo.25584571
+  relationship: formalizes
+  location: Analytic rigidity, revised Theorem 1.1, Analytic rigidity, revised Theorem 1.3
+  note: Developed alongside the Lean proofs. This submission compares the indicated results from two
+    related papers.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Lean 4.35.0 with mathlib and Lake.
+  notes: Yuri Odagiri directed the research and supplied notes. OpenAI Codex developed the mathematics
+    and Lean proofs, adapted libraries and drafted the papers. The author checked and understood parts
+    of the work. The papers describe the AI contributions to the individual results.
+review:
+  status: agent-reviewed
+  notes: AI-assisted review of the manuscript and its correspondence with Lean. No independent human
+    review is asserted.
+alignment:
+  statements:
+  - source: Analytic rigidity, revised Theorem 1.1
+    lean: MillsCertificate.analytic_product
+    module: MillsReview.Solution
+    status: proved
+  - source: Analytic rigidity, revised Theorem 1.3
+    lean: MillsCertificate.dimension
+    module: MillsReview.Solution
+    status: proved
+  - source: Gauge Theorem 1.1 on costs, Theorem 1.2 and sumset part of Corollary 1.3
+    lean: MillsCertificate.measure_and_decay
+    module: MillsReview.Solution
+    status: proved
+status:
+  scope: The comparison covers real-analytic maps for all input bases above one, dimension and exceptional
+    first primes, and the gauge, Fourier decay and intervals in sumsets for the reciprocal Mills set.
+    The comparison of the measure statement uses convergence of level costs. The deliberate placeholders
+    are confined to the Challenge module.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+related_formalizations:
+- id: https://github.com/ixixi/mills-analytic-rigidity/tree/e095ed4fa39445c3ab73e4965e67dbfd3c7763da
+  relationship: builds-on
+  note: The earlier classification for input bases at least three supplies the tree framework and
+    sieve estimates. The present comparison covers all bases greater than one and includes a dimension
+    theorem.
+- id: https://github.com/shaikidris/grh-compact-module/tree/6086184d2edb7432be600ee775a661bb07c85f14
+  relationship: builds-on
+  note: Lean module port of lsernau/grh-lean at 72fead102f663d5c7a407964a13dc0cf9d977207, used for
+    the Riemann hypothesis.
+- id: https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627
+  relationship: adapts
+  note: MillsSchoenfeld ports the forward estimate to the Lean module system. The analytic background
+    library is imported from the original repository.
+- id: https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5
+  relationship: builds-on
+  note: Supplies nonemptiness of the Mills set.

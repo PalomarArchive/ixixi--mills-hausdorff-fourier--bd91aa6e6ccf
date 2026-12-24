@@ -1,5 +1,10 @@
-import MillsMeasure.AllBases
-import MillsMeasure.Statements
+module
+
+public import MillsMeasure.AllBases
+public import MillsMeasure.Statements
+
+@[expose] public section
+
 
 open Real Filter MeasureTheory Set
 open scoped ENNReal Topology

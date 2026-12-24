@@ -1,4 +1,9 @@
-import MillsMeasure
+module
+
+public import MillsMeasure
+
+@[expose] public section
+
 
 /-! Inspect the types and axiom lists of the public results. -/
 

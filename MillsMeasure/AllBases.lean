@@ -1,7 +1,12 @@
-import MillsMeasure.Rigidity
-import MillsMeasure.Retained
-import MillsMeasure.FullTail
-import MillsMeasure.TreeDimension
+module
+
+public import MillsMeasure.Rigidity
+public import MillsMeasure.Retained
+public import MillsMeasure.FullTail
+public import MillsMeasure.TreeDimension
+
+@[expose] public section
+
 
 /-! Full Hausdorff dimension at prescribed first primes. -/
 open Filter Set MillsRigidity

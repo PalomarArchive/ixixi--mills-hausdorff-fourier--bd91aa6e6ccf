@@ -1,11 +1,16 @@
-import Mathlib.Analysis.Analytic.Basic
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Nat.Prime.Basic
+module
 
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Nat.Prime.Basic
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
+@[expose] public section
+
 
 /- Statements for Comparator. See Solution for the independent proofs. -/
 

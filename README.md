@@ -1,5 +1,13 @@
 # Reciprocals of Mills numbers
 
+## Palomar comparison for two papers
+
+This verification snapshot covers the [classification and dimension paper, version 2](https://doi.org/10.5281/zenodo.25584571) and the [gauge and Fourier paper](https://doi.org/10.5281/zenodo.25584558). The original classification for input bases at least three has a separate comparison in the rigidity repository. Both papers and their TeX sources are licensed under CC BY 4.0. The code is licensed under Apache-2.0.
+
+Here the [Lean module port](https://github.com/shaikidris/grh-compact-module/tree/6086184d2edb7432be600ee775a661bb07c85f14) supplies the compact proof, and [MillsSchoenfeld](MillsSchoenfeld/README.md) adapts the forward estimate. The paper tag retains the original libraries. Run `lake build MillsReview.Challenge MillsReview.Solution` to build the comparison modules.
+
+## Gauge and decay
+
 [Preprint (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
 Lean 4 proofs of the main results in *An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers*, Yuri Odagiri, preprint, 24 December 2026.

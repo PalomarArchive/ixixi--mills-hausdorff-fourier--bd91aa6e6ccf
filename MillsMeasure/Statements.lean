@@ -1,5 +1,10 @@
-import MillsMeasure.MainResults
-import MillsMeasure.Original
+module
+
+public import MillsMeasure.MainResults
+public import MillsMeasure.Original
+
+@[expose] public section
+
 
 /-! Paper statements with the constant extension of the gauge, the explicit
 Fourier integral and sums indexed by Fin n. -/

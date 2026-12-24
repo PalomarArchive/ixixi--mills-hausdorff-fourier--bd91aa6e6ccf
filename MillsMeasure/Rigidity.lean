@@ -1,8 +1,13 @@
-import MillsMeasure.MainResults
-import MillsMeasure.Variance
-import MillsMeasure.SpectralParents
-import MillsRigidity.Extension
-import MillsRigidity.Cases
+module
+
+public import MillsMeasure.MainResults
+public import MillsMeasure.Variance
+public import MillsMeasure.SpectralParents
+public import MillsRigidity.Extension
+public import MillsRigidity.Cases
+
+@[expose] public section
+
 
 /-! An application of the endpoint estimate to the analytic rigidity
 theorem, in the toolchain that already includes the arithmetic input. -/

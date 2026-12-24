@@ -1,5 +1,10 @@
-import MillsMeasure.Prune
-import MillsMeasure.AllBases
+module
+
+public import MillsMeasure.Prune
+public import MillsMeasure.AllBases
+
+@[expose] public section
+
 
 #check MillsMeasure.rich_parents
 #check MillsMeasure.tree_gt_two

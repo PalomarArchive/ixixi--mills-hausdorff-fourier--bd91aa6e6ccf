@@ -1,6 +1,11 @@
-import MillsMeasure.Fourier
-import MillsMeasure.Endpoint
-import Main
+module
+
+public import MillsMeasure.Fourier
+public import MillsMeasure.Endpoint
+public import Main
+
+@[expose] public section
+
 
 /-! Theorems 1.1 and 1.2 and Corollary 1.3 with the arithmetic input discharged. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import MillsMeasure.PrimeEstimates
-import SchoenfeldRH.Main
+module
+
+public import MillsMeasure.PrimeEstimates
+public import MillsSchoenfeld.Main
+
+@[expose] public section
+
 
 /-! The precise endpoint estimate, with the decimal threshold converted
 to a rational number. RH is discharged in the module importing Main. -/
